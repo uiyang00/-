@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江城市外国语学院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Source Han Sans SC","Noto Sans SC","Microsoft YaHei","微软雅黑",sans-serif;color:#333;background:#fff;line-height:1.8;min-width:320px}
+a{color:#003377;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+ul{list-style:none}
+
+/* Header */
+.header{background:#fff;border-bottom:4px solid #003377}
+.header-top{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:52px;height:52px;background:#003377;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;letter-spacing:1px;flex-shrink:0;line-height:1.2;text-align:center}
+.school-name h1{font-size:22px;color:#003377;font-weight:700;letter-spacing:2px;line-height:1.3}
+.school-name .subtitle{font-size:11px;color:#666;letter-spacing:1px}
+.header-search{display:flex;align-items:center}
+.header-search input{width:200px;height:34px;border:1px solid #ccc;border-right:none;padding:0 10px;font-size:13px;color:#333;outline:none;font-family:inherit}
+.header-search input:focus{border-color:#003377}
+.header-search button{height:34px;padding:0 14px;background:#003377;color:#fff;border:none;cursor:pointer;font-size:13px;font-family:inherit;white-space:nowrap}
+.header-search button:hover{background:#002255}
+
+/* Nav */
+.nav{background:#003377}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;position:relative}
+.nav-item{position:relative;flex-shrink:0}
+.nav-item>a{display:block;color:#fff;padding:13px 20px;font-size:14px;letter-spacing:1px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.nav-item>a:hover,.nav-item>a.active{background:#002255;text-decoration:none}
+.nav-item.hidden-nav{display:none}
+.nav-item.hidden-nav.show{display:block}
+/* Dropdown */
+.dropdown{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #ccc;border-top:3px solid #003377;min-width:160px;z-index:100;box-shadow:0 2px 6px rgba(0,0,0,0.15)}
+.nav-item:hover .dropdown{display:block}
+.dropdown a{display:block;padding:10px 16px;font-size:13px;color:#333;border-bottom:1px solid #eee;white-space:nowrap;text-decoration:none}
+.dropdown a:hover{background:#e8edf5;color:#003377;text-decoration:none}
+.dropdown .drop-sub-on{background:#e8edf5;color:#003377;font-weight:bold}
+/* mobile dropdown toggle */
+.nav-item.drop-open .dropdown{display:block}
+
+/* Breadcrumb */
+.breadcrumb{max-width:1200px;margin:0 auto;padding:10px 20px;font-size:12px;color:#999;border-bottom:1px solid #eee}
+.breadcrumb span{color:#003377}
+.breadcrumb .sep{margin:0 6px;color:#ccc}
+
+/* Main */
+.main-wrapper{max-width:1200px;margin:0 auto;padding:20px;min-height:500px}
+.page{display:none}
+.page.active{display:block}
+
+/* Two-column */
+.page-cols{display:flex;gap:24px}
+.sidebar{width:200px;flex-shrink:0;border:1px solid #ddd;background:#fafbfc;align-self:flex-start}
+.sidebar-title{background:#003377;color:#fff;padding:10px 14px;font-size:14px;font-weight:bold;letter-spacing:1px}
+.sidebar a,.sidebar .side-link{display:block;padding:10px 14px;font-size:13px;color:#333;border-bottom:1px solid #eee;cursor:pointer;text-decoration:none}
+.sidebar a:hover,.sidebar a.sub-on,.sidebar .side-link:hover,.sidebar .side-link.sub-on{background:#e8edf5;color:#003377;font-weight:bold;text-decoration:none}
+.content-area{flex:1;min-width:0}
+
+/* Home */
+.home-layout{display:flex;gap:24px}
+.home-left{flex:1;min-width:0}
+.home-right{width:300px;flex-shrink:0}
+.carousel{position:relative;overflow:hidden;border:1px solid #ddd;margin-bottom:16px}
+.carousel-track{display:flex;transition:margin-left .4s}
+.carousel-slide{min-width:100%;padding:20px 24px;background:#f4f6f9;cursor:pointer}
+.carousel-slide .tag{display:inline-block;background:#003377;color:#fff;padding:1px 8px;font-size:11px;margin-bottom:8px}
+.carousel-slide .tag.urg{background:#b82222}
+.carousel-slide h3{font-size:15px;color:#003377;margin-bottom:6px;line-height:1.5}
+.carousel-slide .cinfo{font-size:11px;color:#999;text-align:right}
+.carousel-dots{text-align:center;padding:8px 0}
+.carousel-dots span{display:inline-block;width:9px;height:9px;background:#ccc;cursor:pointer;margin:0 3px;font-size:0}
+.carousel-dots span.on{background:#003377}
+.sec-title{font-size:16px;color:#003377;font-weight:bold;padding-bottom:8px;border-bottom:2px solid #003377;margin-bottom:12px;letter-spacing:1px}
+.sec-title .more{float:right;font-size:11px;color:#999;font-weight:normal;cursor:pointer}
+.news-list li{padding:7px 0;border-bottom:1px dotted #ddd;font-size:13px;display:flex;justify-content:space-between}
+.news-list li a{flex:1;color:#333;cursor:pointer}
+.news-list li a:hover{color:#003377;text-decoration:underline}
+.news-list .ndate{font-size:11px;color:#999;margin-left:12px;white-space:nowrap}
+.side-panel{border:1px solid #ddd;margin-bottom:16px;background:#fafcfd}
+.side-panel .ptitle{background:#003377;color:#fff;padding:8px 12px;font-size:14px;font-weight:bold;letter-spacing:1px}
+.side-panel .pbody{padding:10px 12px}
+.side-panel .pbody li{padding:5px 0;border-bottom:1px dotted #eee;font-size:12px}
+.side-panel .pbody .pdate{color:#999;font-size:10px}
+
+/* Sub content */
+.sub-content{display:none}
+.sub-content.active{display:block}
+
+/* Notice doc */
+.notice-doc{padding:6px}
+.notice-doc .dochd{text-align:center;border-bottom:1px solid #000;padding-bottom:10px;margin-bottom:14px}
+.notice-doc .dochd .dept{font-size:13px;color:#333;letter-spacing:2px}
+.notice-doc .dochd h3{font-size:17px;font-weight:bold;color:#000;margin:8px 0}
+.notice-doc .dochd .docno{font-size:12px;color:#666}
+.notice-doc .docbody{font-size:14px;line-height:2.1;text-indent:2em}
+.notice-doc .docbody p{margin-bottom:8px}
+.notice-doc .docft{text-align:right;color:#666;font-size:12px;margin-top:14px;padding-top:8px;border-top:1px solid #eee}
+.notice-doc .docft p{margin:1px 0}
+
+/* Tables */
+.gov-table{width:100%;border-collapse:collapse;border:1px solid #000;font-size:13px;margin:10px 0}
+.gov-table th,.gov-table td{border:1px solid #000;padding:6px 8px;text-align:center;vertical-align:middle}
+.gov-table th{background:#f4f6f9;font-weight:bold;color:#003377;white-space:nowrap}
+.gov-table td{color:#333}
+.tbl-wrap{overflow-x:auto}
+.tbl-cap{text-align:center;font-size:15px;font-weight:bold;color:#003377;margin-bottom:6px}
+.tbl-sub{text-align:right;font-size:11px;color:#666;margin-bottom:8px}
+.tbl-note{font-size:11px;color:#999;text-align:right;margin-top:2px}
+
+/* Scan table */
+.scan-table{width:100%;border-collapse:collapse;border:2px solid #000;font-size:13px;margin:10px 0;background:#fdfdfd}
+.scan-table th,.scan-table td{border:1px solid #000;padding:8px 10px;text-align:left;vertical-align:top}
+.scan-table th{background:#eee;font-weight:bold;text-align:center;width:13%}
+.scan-table .hw{font-family:"KaiTi","STKaiti","楷体",serif;color:#000088}
+
+/* Forum */
+.forum-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.forum-table th{background:#f4f6f9;color:#003377;padding:8px 10px;text-align:center;font-weight:bold;border:1px solid #ddd}
+.forum-table td{padding:8px 10px;border:1px solid #ddd;vertical-align:top}
+.forum-table .f-title{font-size:14px}
+.forum-table .f-title a{color:#003377}
+.forum-table .f-meta{font-size:11px;color:#999;margin-top:2px}
+.forum-table .f-locked{color:#b82222;font-size:11px}
+.forum-post{border:1px solid #ddd;padding:14px 16px;margin-bottom:12px;background:#fafcfd}
+.forum-post .pheader{font-size:14px;font-weight:bold;color:#003377;margin-bottom:4px;padding-bottom:6px;border-bottom:1px solid #eee}
+.forum-post .pheader .locked-tag{color:#b82222;font-size:11px;font-weight:normal}
+.forum-post .pmeta{font-size:11px;color:#999;margin-bottom:8px}
+.forum-post .pbody{font-size:13px;line-height:1.9}
+.forum-post .pbody p{margin-bottom:6px}
+.forum-reply{border-left:3px solid #ddd;padding:6px 10px;margin:6px 0 6px 20px;font-size:12px;color:#555;background:#f9f9f9}
+.forum-reply .ruser{color:#003377;font-weight:bold}
+.forum-reply .rtime{color:#999;font-size:10px;margin-left:8px}
+.admin-reply{background:#fff8f0;border-left-color:#f0c060}
+
+/* Chat */
+.chatbox{max-width:500px;margin:10px auto;background:#ededed;border:1px solid #ddd;padding:14px}
+.chatbox .chathead{background:#003377;color:#fff;text-align:center;padding:6px;font-size:13px;font-weight:bold;margin:-14px -14px 10px -14px}
+.chatbox .msg{margin-bottom:7px;font-size:13px;line-height:1.6}
+.chatbox .sender{color:#003377;font-weight:bold}
+.chatbox .stamp{color:#999;font-size:10px;margin-left:6px}
+.chatbox .sysmsg{text-align:center;font-size:11px;color:#999;margin:8px 0}
+
+/* Mailbox */
+.mail-list{width:100%;border-collapse:collapse;font-size:13px}
+.mail-list th{background:#f4f6f9;color:#003377;padding:8px 10px;border:1px solid #ddd;text-align:center}
+.mail-list td{padding:8px 10px;border:1px solid #ddd}
+.mail-list .mstatus{color:#009900;font-size:12px}
+
+/* Sitemap */
+.sitemap-tree{font-size:13px;line-height:2.2}
+.sitemap-tree ul{padding-left:20px}
+.sitemap-tree li{margin:2px 0}
+.sitemap-tree .sm-main{font-weight:bold;color:#003377;font-size:14px}
+.sitemap-tree .sm-sub{color:#333}
+.sitemap-tree .sm-warn{color:#b82222;font-size:11px;margin-left:8px}
+
+/* Contact */
+.contact-table{width:100%;border-collapse:collapse;font-size:13px}
+.contact-table th{background:#f4f6f9;color:#003377;padding:8px 10px;border:1px solid #ddd;text-align:center}
+.contact-table td{padding:8px 10px;border:1px solid #ddd}
+
+/* Calendar */
+.cal-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.cal-table caption{font-size:15px;font-weight:bold;color:#003377;margin-bottom:8px}
+.cal-table th{background:#f4f6f9;color:#003377;padding:6px;border:1px solid #ddd;text-align:center}
+.cal-table td{padding:8px 6px;border:1px solid #ddd;text-align:center;vertical-align:top;font-size:11px;height:50px}
+.cal-table .cal-note{font-size:10px;color:#b82222;display:block;margin-top:1px}
+
+/* Timeline */
+.timeline{padding:0}
+.timeline li{display:flex;margin-bottom:12px;font-size:13px}
+.timeline .ttime{width:120px;flex-shrink:0;color:#003377;font-weight:bold;text-align:right;padding-right:14px;border-right:2px solid #003377}
+.timeline .tcont{padding-left:14px;flex:1}
+
+/* Hidden page */
+.hid-warn{background:#f4f6f9;border:1px solid #ddd;padding:8px 14px;font-size:12px;color:#666;text-align:center;margin-bottom:14px}
+.hid-badge{background:#b82222;color:#fff;padding:1px 6px;font-size:10px;margin-left:6px}
+.intro-note{font-size:12px;color:#666;margin-bottom:12px;padding:6px 10px;background:#fafcfd;border:1px solid #e0e0e0}
+
+/* Footer */
+.footer{background:#003377;color:#ccc;text-align:center;padding:20px;font-size:11px;line-height:2;margin-top:30px}
+.footer a{color:#ccc}
+.footer .ft-links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}
+.footer .ft-links a{white-space:nowrap}
+.footer .edit-mark{color:#999;text-decoration:line-through;margin-right:2px}
+.footer .edit-new{color:#ccc}
+
+/* Tieba-style forum */
+.tieba-list{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px}
+.tieba-list th{background:#f4f6f9;color:#003377;padding:8px 10px;border:1px solid #ddd;text-align:center;font-size:12px}
+.tieba-list td{padding:8px 10px;border-bottom:1px solid #eee;font-size:13px}
+.tieba-list a{color:#003377;font-size:13px}
+.tieba-list a:visited{color:#666}
+.tieba-thread{border:1px solid #ddd;margin-bottom:16px;background:#fff}
+.t-floor{padding:12px 14px;border-bottom:1px solid #eee}
+.t-floor:last-child{border-bottom:none}
+.t-floor .f-head{margin-bottom:6px;font-size:12px;color:#999}
+.t-floor .f-no{display:inline-block;background:#e8edf5;color:#003377;padding:1px 8px;font-size:11px;font-weight:bold;margin-right:8px}
+.t-floor .f-user{color:#003377;font-weight:bold;margin-right:8px}
+.t-floor .f-time{color:#999;font-size:11px}
+.t-floor .f-body{font-size:14px;line-height:2.0;color:#333}
+
+/* Mailbox expand */
+.mail-item .mail-title:hover{background:#e8edf5!important}
+
+/* Misc */
+.text-muted{color:#999;font-size:11px}
+.rule-doc{font-size:13px;line-height:2.1;padding:10px}
+.rule-doc h4{font-size:14px;color:#003377;margin:12px 0 6px;border-bottom:1px solid #eee;padding-bottom:4px}
+.rule-doc p{margin-bottom:8px;text-indent:0}
+.rule-doc .highlight-rule{background:#fff8f0;padding:8px 12px;border:1px solid #e8d8b0;margin:8px 0;font-size:13px}
+
+/* Responsive */
+@media(max-width:900px){
+  .header-top{flex-direction:column;gap:10px;padding:10px}
+  .school-name h1{font-size:18px}
+  .header-search{width:100%}
+  .header-search input{flex:1;width:auto}
+  .nav-inner{flex-wrap:wrap}
+  .nav-item>a{padding:10px 12px;font-size:12px;letter-spacing:0}
+  .dropdown{position:static;box-shadow:none;border:none;border-top:none;background:#002255}
+  .dropdown a{color:#ccc;border-bottom:1px solid rgba(255,255,255,0.1)}
+  .dropdown a:hover{background:#001a33;color:#fff}
+  .home-layout{flex-direction:column}
+  .home-right{width:100%}
+  .page-cols{flex-direction:column}
+  .sidebar{width:100%;display:flex;flex-wrap:wrap}
+  .sidebar-title{width:100%}
+  .sidebar a,.sidebar .side-link{flex:1;min-width:90px;text-align:center;font-size:11px;padding:8px 4px;border:1px solid #ddd;border-top:none}
+  .gov-table,.scan-table{font-size:10px}
+  .gov-table th,.gov-table td,.scan-table th,.scan-table td{padding:4px 2px}
+  .carousel-slide{padding:14px}
+  .carousel-slide h3{font-size:13px}
+  .timeline .ttime{width:80px;font-size:11px;padding-right:8px}
+  .chatbox{max-width:100%}
+}
+@media(max-width:480px){
+  .logo-icon{width:38px;height:38px;font-size:13px}
+  .school-name h1{font-size:16px;letter-spacing:1px}
+  .school-name .subtitle{font-size:9px}
+  .nav-item>a{padding:7px 7px;font-size:11px}
+  .breadcrumb{font-size:10px;padding:6px 10px}
+  .main-wrapper{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-top">
+<div class="logo">
+<div class="logo-icon">江城<br>外院</div>
+<div class="school-name"><h1>江城市外国语学院</h1><div class="subtitle">JIANGCHENG FOREIGN LANGUAGE INSTITUTE · 公办全日制普通本科院校</div></div>
+</div>
+<div class="header-search" id="searchBox">
+<input type="text" id="searchInput" placeholder="站内搜索" maxlength="30" autocomplete="off">
+<button id="searchBtn" type="button">搜索</button>
+</div>
+</div>
+</header>
+
+<!-- NAV -->
+<nav class="nav"><div class="nav-inner" id="navInner">
+<div class="nav-item"><a data-page="home" class="active">学校首页</a></div>
+<div class="nav-item">
+<a data-page="notice">通知公告</a>
+<div class="dropdown" id="drop-notice">
+<a data-page="notice" data-sub="college">学院通知</a>
+<a data-page="notice" data-sub="student">学生通知</a>
+<a data-page="notice" data-sub="logistics">后勤通知</a>
+<a data-page="notice" data-sub="safety">安全通知</a>
+</div></div>
+<div class="nav-item">
+<a data-page="student">学生管理系统</a>
+<div class="dropdown" id="drop-student">
+<a data-page="student" data-sub="attendance">考勤查询</a>
+<a data-page="student" data-sub="dorm">宿管中心</a>
+<a data-page="student" data-sub="psych">心理健康</a>
+<a data-page="student" data-sub="card">一卡通中心</a>
+</div></div>
+<div class="nav-item">
+<a data-page="security">后勤安防</a>
+<div class="dropdown" id="drop-security">
+<a data-page="security" data-sub="monitor">楼宇监控记录</a>
+<a data-page="security" data-sub="cleaning">保洁台账</a>
+<a data-page="security" data-sub="repair">设施报修</a>
+<a data-page="security" data-sub="guard">安保值班日志</a>
+</div></div>
+<div class="nav-item">
+<a data-page="info">信息中心</a>
+<div class="dropdown" id="drop-info">
+<a data-page="info" data-sub="news">校园新闻</a>
+<a data-page="info" data-sub="calendar">校历</a>
+<a data-page="info" data-sub="rules">校园制度</a>
+</div></div>
+<div class="nav-item">
+<a data-page="forum">校园论坛</a>
+<div class="dropdown" id="drop-forum">
+<a data-page="forum" data-sub="chat">综合闲聊</a>
+<a data-page="forum" data-sub="study">学业板块</a>
+<a data-page="forum" data-sub="feedback">校园反馈</a>
+</div></div>
+<div class="nav-item"><a data-page="mailbox">校长信箱</a></div>
+<div class="nav-item"><a data-page="contact">联系我们</a></div>
+<div class="nav-item"><a data-page="sitemap">网站地图</a></div>
+<div class="nav-item hidden-nav" id="hiddenNav"><a data-page="hidden">内网专区</a></div>
+</div></nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb" id="breadcrumb">当前位置<span class="sep">&gt;</span><span id="breadcrumbPage">学校首页</span></div>
+
+<!-- MAIN -->
+<div class="main-wrapper">
+
+<!-- ===== HOME ===== -->
+<section class="page active" id="page-home">
+<div class="home-layout">
+<div class="home-left">
+<div class="carousel" id="carousel"><div class="carousel-track" id="carouselTrack">
+<div class="carousel-slide" data-url="notice" data-sub="student"><span class="tag">通知公告</span><h3>关于做好2003-2004学年第一学期期末教学工作的通知</h3><div class="cinfo">教务处 · 2003-12-10 16:30</div></div>
+<div class="carousel-slide" data-url="notice" data-sub="student"><span class="tag">通知公告</span><h3>关于寒假学生离校及宿舍管理工作的安排通知</h3><div class="cinfo">学生工作处 · 2003-12-10 14:20</div></div>
+<div class="carousel-slide" data-url="notice" data-sub="safety"><span class="tag urg">紧急</span><h3>关于加强岁末年初校园安全工作的紧急通知</h3><div class="cinfo">保卫处 · 2003-12-11 00:12</div></div>
+<div class="carousel-slide" data-url="notice" data-sub="college"><span class="tag">通知公告</span><h3>关于开展2003年度校级教学成果奖评选工作的通知</h3><div class="cinfo">教务处 · 2003-12-09 10:00</div></div>
+<div class="carousel-slide" data-url="info" data-sub="news"><span class="tag">校园新闻</span><h3>我校学子在2003年全国大学生英语竞赛中荣获佳绩</h3><div class="cinfo">外国语学院 · 2003-12-10</div></div>
+<div class="carousel-slide" data-url="info" data-sub="news"><span class="tag">校园新闻</span><h3>我校与日本京都外国语大学签署合作交流协议</h3><div class="cinfo">国际交流处 · 2003-12-04</div></div>
+<div class="carousel-slide" data-url="notice" data-sub="student"><span class="tag">通知公告</span><h3>关于做好期末学生安全教育及家校联系工作的通知</h3><div class="cinfo">学生工作处 · 2003-12-10 09:00</div></div>
+<div class="carousel-slide" data-url="forum" data-sub="chat"><span class="tag">校园论坛</span><h3>近期有同学反映校园安全问题，欢迎通过正规渠道反馈</h3><div class="cinfo">论坛管理员 · 2003-12-11</div></div>
+</div></div>
+<div class="carousel-dots" id="carouselDots"><span class="on" data-idx="0"></span><span data-idx="1"></span><span data-idx="2"></span><span data-idx="3"></span><span data-idx="4"></span><span data-idx="5"></span><span data-idx="6"></span><span data-idx="7"></span></div>
+
+<div class="sec-title">校园新闻<a class="more" onclick="switchPage('info','news')">更多 &gt;</a></div>
+<ul class="news-list">
+<li><a onclick="switchPage('info','news')">我校学子在2003年全国大学生英语竞赛中荣获佳绩</a><span class="ndate">2003-12-10</span></li>
+<li><a onclick="switchPage('info','news')">第二十届校园文化节圆满落幕</a><span class="ndate">2003-12-09</span></li>
+<li><a onclick="switchPage('info','news')">校领导带队检查期末校园安全与后勤保障工作</a><span class="ndate">2003-12-11</span></li>
+<li><a onclick="switchPage('info','news')">关于实训教学楼部分区域封闭改造的情况说明</a><span class="ndate">2003-12-12</span></li>
+<li><a onclick="switchPage('info','news')">我校召开学生安全教育专题工作会议</a><span class="ndate">2003-12-12</span></li>
+<li><a onclick="switchPage('info','news');setTimeout(function(){showNews(6)},300)" style="color:#b82222">学校积极配合警方全力搜寻失联学生 已持续一周</a><span class="ndate">2003-12-17</span></li>
+<li><a onclick="switchPage('info','news');setTimeout(function(){showNews(7)},300)">关于搜寻工作的阶段性情况通报</a><span class="ndate">2003-12-15</span></li>
+</ul>
+<div class="sec-title" style="margin-top:16px">学术动态<a class="more" onclick="switchPage('info','news')">更多 &gt;</a></div>
+<ul class="news-list">
+<li><a onclick="switchPage('info','news')">外国语学院举办"外语教育与信息技术"学术研讨会</a><span class="ndate">2003-12-06</span></li>
+<li><a onclick="switchPage('info','news')">我校与日本京都外国语大学签署合作交流协议</a><span class="ndate">2003-12-04</span></li>
+<li><a onclick="switchPage('info','news')">英语系张教授获国家社科基金青年项目立项</a><span class="ndate">2003-12-03</span></li>
+<li><a onclick="switchPage('info','news')">关于图书馆寒假期间开放安排的通知</a><span class="ndate">2003-12-02</span></li>
+</ul>
+</div>
+<aside class="home-right">
+<div class="side-panel"><div class="ptitle">通知公告</div><div class="pbody"><ul>
+<li><a onclick="switchPage('notice','student')">· 学生离校安全提示</a><span class="pdate"><br>2003-12-12 学生工作处</span></li>
+<li><a onclick="switchPage('notice','logistics')">· 实训教学楼临时封闭通知</a><span class="pdate"><br>2003-12-11 后勤管理处</span></li>
+<li><a onclick="switchPage('notice','safety')">· 校园安全例会通知（12-08）</a><span class="pdate"><br>2003-12-08 保卫处</span></li>
+<li><a onclick="switchPage('notice','college')">· 期末考风考纪教育通知</a><span class="pdate"><br>2003-12-07 教务处</span></li>
+</ul></div></div>
+<div class="side-panel" style="border-color:#e0c0a0;background:#fffef8"><div class="ptitle" style="background:#b82222">寻人启事</div><div class="pbody" style="font-size:12px;line-height:1.8">
+<p><b>张梦琪</b>，女，20岁，商务英语2303班学生，身高约162cm，黑色长发。</p>
+<p>于2003年12月11日晚间在校园内失联，最后出现在实训教学楼附近。失联时身穿深蓝色羽绒服、黑色长裤，随身携带黑色双肩书包。</p>
+<p>如有知情者或曾于12月11日晚18:00后见过该同学，请联系：<b style="color:#b82222">138xxxxxxx</b>（家属）。家属日夜焦急万分，恳请全校师生提供线索，万分感谢。</p>
+<p style="font-size:10px;color:#999;margin-top:4px">※ 本启事由学生家属委托发布。若有线索也可联系学生工作处转达。</p>
+</div></div>
+<div class="side-panel"><div class="ptitle">快速链接</div><div class="pbody"><ul>
+<li><a onclick="switchPage('student','attendance')">· 考勤公示查询</a></li>
+<li><a onclick="switchPage('security','monitor')">· 监控台账查询</a></li>
+<li><a onclick="switchPage('security','repair')">· 设施维修登记</a></li>
+<li><a onclick="switchPage('forum','chat')">· 校园论坛</a></li>
+<li><a onclick="switchPage('mailbox')">· 校长信箱</a></li>
+</ul></div></div>
+</aside>
+</div>
+</section>
+
+<!-- ===== NOTICE ===== -->
+<section class="page" id="page-notice"><div class="page-cols">
+<div class="sidebar" id="sidebar-notice"><div class="sidebar-title">通知公告</div>
+<a data-sub="college" class="sub-on">学院通知</a>
+<a data-sub="student">学生通知</a>
+<a data-sub="logistics">后勤通知</a>
+<a data-sub="safety">安全通知</a>
+</div>
+<div class="content-area" id="content-notice">
+
+<!-- notice-college -->
+<div class="sub-content active" id="notice-sub-college">
+<div class="notice-doc"><div class="dochd"><div class="dept">江城市外国语学院教务处</div><h3>关于开展2003年度校级教学成果奖评选工作的通知</h3><div class="docno">教务通〔2003〕42号</div></div><div class="docbody"><p>各二级学院（部）：</p><p>为深化教育教学改革，提高人才培养质量，根据学校年度工作安排，决定开展2003年度校级教学成果奖评选工作。本次评选面向全校在职教职工，成果完成时间须在2001年1月至2003年12月期间。</p><p>申报材料请于2003年12月31日前报送教务处教研科。评选结果将在教务处网站公示，经公示无异议后报学校审批发文公布。</p><p>联系人：教务处教研科 周老师（电话：025-12345678转8015）。</p></div><div class="docft"><p>江城市外国语学院教务处</p><p>2003年12月9日</p></div></div>
+<div class="notice-doc" style="margin-top:20px"><div class="dochd"><div class="dept">江城市外国语学院教务处</div><h3>关于做好2003-2004学年第一学期期末考试工作的通知</h3><div class="docno">教务通〔2003〕43号</div></div><div class="docbody"><p>各教学单位：本学期期末考试将于2003年12月29日至2004年1月9日进行。请各教学单位按照《江城市外国语学院考试工作管理规定》要求，认真做好命题、监考、阅卷等各项工作。考试安排详见教务管理系统。</p></div><div class="docft"><p>江城市外国语学院教务处</p><p>2003年12月10日</p></div></div>
+<div class="notice-doc" style="margin-top:20px"><div class="dochd"><div class="dept">江城市外国语学院学生工作处</div><h3>关于学生张梦琪离校情况的说明</h3><div class="docno">学工通〔2003〕40号</div></div><div class="docbody"><p>全校师生：</p><p>近日，有个别师生对我校商务英语2303班学生张梦琪的去向表示关注。经学校认真核查，现将有关情况说明如下：</p><p>一、经查阅校园门禁管理系统记录，该生的一卡通（卡号IC2003010308）于2003年12月11日19时32分在校门东侧闸机有一次出校刷卡记录。门禁系统运行正常，数据真实有效。</p><p>二、该生在离校前已通过正常程序向辅导员提交了事假申请。请假审批手续完备，符合《学生请销假管理制度》相关规定。</p><p>三、学生因个人原因离校属正常行为。学校已履行学生管理和安全教育职责。关于该生离校后的个人行为，不属于学校管理范畴。</p><p>请广大师生尊重学生个人隐私，不要传播未经证实的信息。如有个别人员继续散布不实谣言、损害学校声誉，学校将保留追究法律责任的权利。</p></div><div class="docft"><p>江城市外国语学院学生工作处</p><p>2003年12月15日</p></div></div>
+<div class="notice-doc" style="margin-top:20px"><div class="dochd"><div class="dept">江城市外国语学院后勤管理处</div><h3>关于12月11日晚实训楼东侧救护车辆的情况说明</h3><div class="docno">后勤通〔2003〕44号</div></div><div class="docbody"><p>全校师生：</p><p>近日校园内有个别师生对12月11日晚间实训楼东侧出现救护车辆一事表示关注。经核实，现将有关情况说明如下：</p><p>12月11日晚约22:40，一名在实训楼自习的学生（非我校在籍学生）因突发急性肠胃炎，同行人员拨打120急救电话。救护车于23:00左右到达现场进行常规医疗处置，随后驶离。该事件为普通医疗急救，与实训楼设施检修及封闭管理无关，亦与近期个别学生请假离校等事项无任何关联。</p><p>请广大师生不要轻信和传播未经证实的信息。如对校园内各类突发事件有疑问，请通过正规渠道向学校相关部门咨询，切勿在网络上进行不当猜测和讨论。</p></div><div class="docft"><p>江城市外国语学院后勤管理处</p><p>2003年12月14日</p></div></div>
+</div>
+
+<!-- notice-student -->
+<div class="sub-content" id="notice-sub-student">
+<div class="notice-doc"><div class="dochd"><div class="dept">江城市外国语学院学生工作处</div><h3>关于做好期末及寒假期间学生离校安全工作的提示</h3><div class="docno">学工通〔2003〕38号</div></div><div class="docbody"><p>各二级学院、各班级：</p><p>2003-2004学年第一学期即将结束，为切实保障广大学生人身财产安全，维护正常校园秩序，现将期末及寒假期间学生离校安全工作有关事项提示如下：</p><p><b>一、提高安全意识。</b>各班级须在放假前召开安全教育主题班会，重点强调交通安全、消防安全、防范盗窃诈骗等内容。近期校内个别区域正在开展设施检修，请同学们远离施工区域，服从现场管理。</p><p><b>二、严格请销假制度。</b>学生离校须按规定履行请假手续，如实填报离校时间、去向及联系方式。各辅导员须逐一核实学生离校情况，确保信息准确无误。</p><p><b>三、加强宿舍管理。</b>寒假期间学生宿舍实行封闭管理，未经批准不得留宿。离校前请关闭电源、水源，锁好门窗。</p><p><b>四、做好信息报送。</b>各二级学院须于12月20日前将留校学生名单、离校学生统计表报送学生工作处备案。</p><p>特此通知。</p></div><div class="docft"><p>江城市外国语学院学生工作处</p><p>2003年12月12日</p></div></div>
+</div>
+
+<!-- notice-logistics -->
+<div class="sub-content" id="notice-sub-logistics">
+<div class="notice-doc"><div class="dochd"><div class="dept">江城市外国语学院后勤管理处</div><h3>关于实训教学楼四层及以上区域临时封闭的通知</h3><div class="docno">后勤通〔2003〕41号</div><div style="color:#b82222;font-size:13px;font-weight:bold;margin-top:4px">【紧急】</div></div><div class="docbody"><p>全校师生：</p><p>根据校园设施安全排查工作安排，经学校研究决定，<b>自2003年12月11日23时起，实训教学楼四层、四层夹层及以上所有区域实施临时封闭管理。</b>封闭期间，未经后勤管理处许可，任何人员不得进入上述区域。</p><p>封闭事由：经巡查发现，实训教学楼四层夹层区域存在照明设施损坏、部分台阶破损等安全隐患，需立即组织专业力量进行全面检修。</p><p>受此影响，实训教学楼四层所有教室、自习室、语音室自12月12日起暂停使用。相关课程由教务处统一调整至第二教学楼。</p><p>预计解封时间另行通知。封闭期间，后勤管理处将安排专人24小时值守。</p><p>请广大师生理解配合。</p></div><div class="docft"><p>江城市外国语学院后勤管理处</p><p>2003年12月11日 23:05</p></div></div>
+</div>
+
+<!-- notice-safety (KEY CLUE: 12-08 meeting) -->
+<div class="sub-content" id="notice-sub-safety">
+<div class="notice-doc"><div class="dochd"><div class="dept">江城市外国语学院保卫处</div><h3>关于召开校园安全工作例会的通知</h3><div class="docno">保卫通〔2003〕18号</div></div><div class="docbody"><p>各相关单位：</p><p>兹定于2003年12月8日（周一）下午14:30，在行政楼第一会议室召开12月份校园安全工作例会。请后勤管理处、学生工作处、各二级学院分管安全工作负责人准时参加。</p><p>会议主要议题：</p><p>一、通报11月份校园安全检查结果；</p><p>二、部署岁末年初校园安全重点工作；</p><p>三、讨论实训教学楼安全隐患整改方案。</p><p>根据前期排查，<b>实训教学楼多处楼道转角及夹层区域存在监控覆盖盲区，部分楼层走廊照明设施老化严重，存在安全隐患。</b>会议将就该问题的整改计划进行专题讨论，初步拟定于2004年春季学期启动修缮工程。</p><p>请各单位提前准备相关材料，准时参加。</p></div><div class="docft"><p>江城市外国语学院保卫处</p><p>2003年12月5日</p></div></div>
+<div class="notice-doc" style="margin-top:20px"><div class="dochd"><div class="dept">江城市外国语学院党委宣传部</div><h3>关于加强校园网络舆情管理的工作提示</h3><div class="docno">宣发〔2003〕15号</div><div style="color:#b82222;font-size:12px;margin-top:4px">★ 内部文件 请勿外传 ★</div></div><div class="docbody"><p>各二级单位、全体教职员工：</p><p>为进一步规范校园网络信息传播秩序，现就加强校园网络舆情管理工作提示如下：</p><p><b>一、未经学校授权，任何个人和组织不得以学校名义对外发布信息。</b></p><p><b>二、教职员工应引导学生通过正规渠道反映诉求，不得在校园论坛、聊天室等平台发布未经核实的信息或参与不当讨论。</b></p><p><b>三、对于网络上出现的各类未经证实的信息，全校师生应做到不传播、不评论、不信谣、不传谣。</b></p><p>请各单位高度重视，切实落实。</p></div><div class="docft"><p>江城市外国语学院党委宣传部</p><p>2003年12月12日</p></div></div>
+</div>
+
+</div></div></section>
+
+<!-- ===== STUDENT ===== -->
+<section class="page" id="page-student"><div class="page-cols">
+<div class="sidebar" id="sidebar-student"><div class="sidebar-title">学生管理系统</div>
+<a data-sub="attendance" class="sub-on">考勤查询</a>
+<a data-sub="dorm">宿管中心</a>
+<a data-sub="psych">心理健康</a>
+<a data-sub="card">一卡通中心</a>
+</div>
+<div class="content-area" id="content-student">
+
+<!-- attendance -->
+<div class="sub-content active" id="student-sub-attendance">
+<div class="tbl-cap">2003-2004学年第一学期学生考勤公示表</div><div class="tbl-sub">统计期间：2003年12月8日—12日 · 制表单位：学生工作处 · 公示日期：2003-12-12</div>
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>序号</th><th>学号</th><th>姓名</th><th>班级</th><th>12-08</th><th>12-09</th><th>12-10</th><th>12-11</th><th>12-12</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2003010101</td><td>李博文</td><td>英语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>2</td><td>2003010102</td><td>王晓芳</td><td>英语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>3</td><td>2003010103</td><td>张铭远</td><td>英语2301班</td><td>正常</td><td>正常</td><td>病假</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>4</td><td>2003010104</td><td>刘雨桐</td><td>英语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>5</td><td>2003010201</td><td>杨思琪</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>6</td><td>2003010202</td><td>赵俊杰</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>7</td><td>2003010203</td><td>黄诗涵</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>8</td><td>2003010204</td><td>陈思远</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>9</td><td>2003010205</td><td>王浩然</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>10</td><td>2003010301</td><td>徐佳琪</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>11</td><td>2003010302</td><td>郑浩宇</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>12</td><td>2003010303</td><td>吴雨桐</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>13</td><td>2003010304</td><td>孙嘉伟</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>14</td><td>2003010305</td><td>马晓燕</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>15</td><td>2003010306</td><td>周子轩</td><td>商务英语2303班</td><td>正常</td><td>事假</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>16</td><td>2003010307</td><td>林小雅</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>17</td><td>2003010308</td><td>张梦琪</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>事假</td><td>—</td><td></td></tr>
+<tr><td>18</td><td>2003010309</td><td>赵文博</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>19</td><td>2003010310</td><td>沈雨辰</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>20</td><td>2003010401</td><td>何静怡</td><td>翻译2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>21</td><td>2003010402</td><td>朱志远</td><td>翻译2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>22</td><td>2003010403</td><td>唐婉清</td><td>翻译2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>23</td><td>2003010404</td><td>彭瑞阳</td><td>翻译2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>24</td><td>2003010501</td><td>杜佳慧</td><td>日语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>25</td><td>2003010502</td><td>许文涛</td><td>日语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>26</td><td>2003010503</td><td>董雪莹</td><td>日语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>27</td><td>2003010601</td><td>韩逸飞</td><td>法语2301班</td><td>正常</td><td>正常</td><td>病假</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>28</td><td>2003010602</td><td>秦雨萱</td><td>法语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+<tr><td>29</td><td>2003010603</td><td>孟祥宇</td><td>法语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td></td></tr>
+</tbody></table></div>
+<div class="tbl-note">制表人：李敏 · 审核：学生工作处 · 系统日志显示：序号17（学号2003010308）原始记录于2003-12-12 01:43进行后台修改</div>
+</div>
+
+<!-- dorm -->
+<div class="sub-content" id="student-sub-dorm">
+<div class="tbl-cap">学生宿舍归寝情况台账</div><div class="tbl-sub">日期：2003年12月11日（周四）· 查寝时段：22:30—23:00 · 记录单位：学生公寓管理中心</div>
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>楼栋</th><th>寝室号</th><th>姓名</th><th>班级</th><th>归寝时间</th><th>请假记录</th><th>值班员</th></tr></thead>
+<tbody>
+<tr><td>7号楼</td><td>7-302</td><td>李博文</td><td>英语2301班</td><td>21:45</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-302</td><td>张铭远</td><td>英语2301班</td><td>22:05</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-305</td><td>陈思远</td><td>英语2302班</td><td>21:35</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-305</td><td>王浩然</td><td>英语2302班</td><td>22:10</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-308</td><td>郑浩宇</td><td>商务英语2303班</td><td>21:50</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-308</td><td>孙嘉伟</td><td>商务英语2303班</td><td>22:00</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-308</td><td>赵文博</td><td>商务英语2303班</td><td>22:15</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-310</td><td>朱志远</td><td>翻译2301班</td><td>21:40</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-312</td><td>许文涛</td><td>日语2301班</td><td>21:55</td><td>—</td><td>张师傅</td></tr>
+<tr><td>7号楼</td><td>7-312</td><td>韩逸飞</td><td>法语2301班</td><td>22:30</td><td>—</td><td>张师傅</td></tr>
+<tr><td>9号楼</td><td>9-106</td><td>王晓芳</td><td>英语2301班</td><td>21:50</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-106</td><td>杨思琪</td><td>英语2302班</td><td>22:10</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-106</td><td>黄诗涵</td><td>英语2302班</td><td>21:35</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-208</td><td>徐佳琪</td><td>商务英语2303班</td><td>22:20</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-208</td><td>吴雨桐</td><td>商务英语2303班</td><td>21:42</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-208</td><td>林小雅</td><td>商务英语2303班</td><td>22:05</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-208</td><td>张梦琪</td><td>商务英语2303班</td><td>未归寝</td><td>无记录</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-210</td><td>马晓燕</td><td>商务英语2303班</td><td>22:00</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-210</td><td>沈雨辰</td><td>商务英语2303班</td><td>22:15</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-210</td><td>何静怡</td><td>翻译2301班</td><td>21:55</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-302</td><td>杜佳慧</td><td>日语2301班</td><td>22:00</td><td>—</td><td>王阿姨</td></tr>
+<tr><td>9号楼</td><td>9-302</td><td>董雪莹</td><td>日语2301班</td><td>21:30</td><td>—</td><td>王阿姨</td></tr>
+</tbody></table></div>
+<div class="tbl-note">记录人：王素芬 · 值班时间：18:00—次日06:00 · 查寝未归人员已上报 · 12月12日上午补录请假材料</div>
+</div>
+
+<!-- psych -->
+<div class="sub-content" id="student-sub-psych">
+<div class="tbl-cap">2003年秋季学期学生心理健康普查记录</div><div class="tbl-sub">普查时间：2003年10月 · 执行单位：心理健康教育与咨询中心 · 测评工具：SCL-90</div>
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>序号</th><th>姓名</th><th>班级</th><th>情绪状态</th><th>人际适应</th><th>压力水平</th><th>综合评估</th><th>测评日期</th></tr></thead>
+<tbody>
+<tr><td>11</td><td>李博文</td><td>英语2301班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>12</td><td>王晓芳</td><td>英语2301班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>13</td><td>张铭远</td><td>英语2301班</td><td>正常</td><td>正常</td><td>轻度</td><td>正常</td><td>10-15</td></tr>
+<tr><td>14</td><td>刘雨桐</td><td>英语2301班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>15</td><td>杨思琪</td><td>英语2302班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>16</td><td>赵俊杰</td><td>英语2302班</td><td>正常</td><td>良好</td><td>轻度</td><td>正常</td><td>10-15</td></tr>
+<tr><td>17</td><td>陈思远</td><td>英语2302班</td><td>正常</td><td>正常</td><td>轻度</td><td>正常</td><td>10-15</td></tr>
+<tr><td>18</td><td>徐佳琪</td><td>商务英语2303班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>19</td><td>郑浩宇</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>20</td><td>吴雨桐</td><td>商务英语2303班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>21</td><td>孙嘉伟</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>22</td><td>马晓燕</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>轻度</td><td>正常</td><td>10-15</td></tr>
+<tr><td>23</td><td>周子轩</td><td>商务英语2303班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>24</td><td>林小雅</td><td>商务英语2303班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>25</td><td>张梦琪</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>26</td><td>赵文博</td><td>商务英语2303班</td><td>正常</td><td>正常</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+<tr><td>27</td><td>沈雨辰</td><td>商务英语2303班</td><td>正常</td><td>良好</td><td>正常</td><td>正常</td><td>10-15</td></tr>
+</tbody></table></div>
+<div class="tbl-note">测评总人数：1,847人 · 异常检出率：4.2% · 所有结果均已归档</div>
+</div>
+
+<!-- card (NEW CLUE: flashlight purchase) -->
+<div class="sub-content" id="student-sub-card">
+<div class="tbl-cap">校园一卡通消费流水查询系统</div>
+<div style="background:#f4f6f9;border:1px solid #ddd;padding:10px 14px;margin-bottom:12px;font-size:13px" id="cardQueryForm">
+<b>查询条件：</b>
+学号 <input type="text" id="cardSid" size="14" placeholder="请输入学号" style="font-family:inherit;font-size:12px;border:1px solid #999;padding:2px 4px" onkeydown="if(event.key==='Enter')queryCard()"> &nbsp;
+姓名 <input type="text" id="cardName" size="10" placeholder="请输入姓名" style="font-family:inherit;font-size:12px;border:1px solid #999;padding:2px 4px" onkeydown="if(event.key==='Enter')queryCard()"> &nbsp;
+<input type="button" value="查询" onclick="queryCard()" style="font-family:inherit;font-size:12px;border:1px outset #ccc;background:#eee;padding:2px 14px;cursor:pointer">
+&nbsp;<span id="cardMsg" style="color:#b82222;font-size:11px"></span>
+</div>
+<div id="cardResult" style="display:none">
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>序号</th><th>交易时间</th><th>消费地点</th><th>类型</th><th>金额</th><th>余额</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>12-01 07:20</td><td>第一食堂一层 3号窗口</td><td>早餐</td><td>3.50</td><td>245.70</td></tr>
+<tr><td>2</td><td>12-01 11:50</td><td>第一食堂二层 9号窗口</td><td>午餐</td><td>8.00</td><td>237.70</td></tr>
+<tr><td>3</td><td>12-01 17:35</td><td>第二食堂一层 6号窗口</td><td>晚餐</td><td>6.00</td><td>231.70</td></tr>
+<tr><td>4</td><td>12-10 07:28</td><td>第一食堂一层 4号窗口</td><td>早餐</td><td>3.50</td><td>202.20</td></tr>
+<tr><td>5</td><td>12-10 11:55</td><td>第一食堂二层 9号窗口</td><td>午餐</td><td>8.00</td><td>194.20</td></tr>
+<tr><td>6</td><td>12-10 16:20</td><td>校园超市</td><td>购物</td><td>18.00</td><td>176.20</td></tr>
+<tr><td>7</td><td>12-10 17:40</td><td>第一食堂一层 6号窗口</td><td>晚餐</td><td>6.00</td><td>170.20</td></tr>
+<tr><td>8</td><td>12-11 07:15</td><td>第一食堂一层 3号窗口</td><td>早餐</td><td>3.50</td><td>166.70</td></tr>
+<tr><td>9</td><td>12-11 12:08</td><td>第二食堂一层 7号窗口</td><td>午餐</td><td>8.00</td><td>158.70</td></tr>
+<tr><td>10</td><td>12-11 18:32</td><td>第一食堂二层 5号窗口</td><td>晚餐</td><td>6.00</td><td>152.70</td></tr>
+</tbody></table></div>
+<div class="tbl-note">数据来源：校园一卡通管理系统 · 共10笔记录</div>
+<p style="font-size:12px;color:#666;margin-top:8px">系统备注：12月10日16:20校园超市购物明细——手电筒×1（12.00元）、5号电池×2（6.00元），合计18.00元。该卡最后使用时间为12月11日18:32，此后至查询时无任何刷卡记录。一卡通系统运行正常，数据完整性校验通过。</p>
+</div>
+</div>
+
+</div></div></section>
+
+<!-- ===== SECURITY ===== -->
+<section class="page" id="page-security"><div class="page-cols">
+<div class="sidebar" id="sidebar-security"><div class="sidebar-title">后勤安防</div>
+<a data-sub="monitor" class="sub-on">楼宇监控记录</a>
+<a data-sub="cleaning">保洁台账</a>
+<a data-sub="repair">设施报修</a>
+<a data-sub="guard">安保值班日志</a>
+</div>
+<div class="content-area" id="content-security">
+
+<!-- monitor -->
+<div class="sub-content active" id="security-sub-monitor">
+<div class="tbl-cap">实训教学楼进出监控记录台账</div><div class="tbl-sub">日期：2003年12月11日 · 设备编号：SX-DS-04 · 位置：实训楼一层大厅闸机（东）</div>
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>序号</th><th>刷卡时间</th><th>姓名</th><th>学号/工号</th><th>身份</th><th>方向</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>1130</td><td>14:05:22</td><td>唐婉清</td><td>2003010403</td><td>学生</td><td>入</td><td></td></tr>
+<tr><td>1131</td><td>15:10:45</td><td>孙丽华</td><td>JG19990018</td><td>教职工</td><td>入</td><td>上课</td></tr>
+<tr><td>1132</td><td>15:50:33</td><td>孙丽华</td><td>JG19990018</td><td>教职工</td><td>出</td><td></td></tr>
+<tr><td>1133</td><td>16:05:10</td><td>张铭远</td><td>2003010103</td><td>学生</td><td>入</td><td></td></tr>
+<tr><td>1134</td><td>16:42:09</td><td>张铭远</td><td>2003010103</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1135</td><td>17:10:34</td><td>徐佳琪</td><td>2003010301</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1136</td><td>17:28:51</td><td>唐婉清</td><td>2003010403</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1137</td><td>17:41:16</td><td>吴雨桐</td><td>2003010303</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1138</td><td>17:50:08</td><td>林小雅</td><td>2003010307</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1139</td><td>17:52:04</td><td>赵文博</td><td>2003010309</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1140</td><td>18:02:33</td><td>周子轩</td><td>2003010306</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1141</td><td>18:15:19</td><td>刘建国</td><td>JG20010045</td><td>教职工</td><td>出</td><td></td></tr>
+<tr><td>1142</td><td>18:25:41</td><td>沈雨辰</td><td>2003010310</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1143</td><td>18:38:15</td><td>孙嘉伟</td><td>2003010304</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1144</td><td>18:46:08</td><td>张梦琪</td><td>2003010308</td><td>学生</td><td>入</td><td></td></tr>
+<tr><td>1145</td><td>19:05:52</td><td>韩逸飞</td><td>2003010601</td><td>学生</td><td>入</td><td></td></tr>
+<tr><td>1146</td><td>19:48:30</td><td>韩逸飞</td><td>2003010601</td><td>学生</td><td>出</td><td></td></tr>
+<tr><td>1147</td><td>20:05:17</td><td>陈志强</td><td>JG20000032</td><td>教职工</td><td>入</td><td>夜班巡查</td></tr>
+<tr><td>1148</td><td>21:30:02</td><td>陈志强</td><td>JG20000032</td><td>教职工</td><td>出</td><td>巡查结束</td></tr>
+</tbody></table></div>
+<div class="tbl-note">记录导出时间：2003-12-12 09:15 · 导出人：保卫处 黄伟 · 22:00后无人通行记录</div>
+<p style="font-size:12px;color:#666;margin-top:6px">注：以上为12月11日实训楼东闸机全部通行数据（18条）。学号2003010308（张梦琪）于18:46:08刷卡入楼，系统未记录该生当日闸机出楼信息。</p>
+</div>
+
+<!-- cleaning -->
+<div class="sub-content" id="security-sub-cleaning">
+<div class="tbl-cap">后勤保洁巡查记录台账</div><div class="tbl-sub">日期：2003年12月11日 · 巡查区域：实训教学楼 · 班次：夜班（17:00—23:00）· 巡查员：刘桂芳</div>
+<table class="scan-table">
+<thead><tr><th>时间</th><th>巡查位置</th><th>巡查情况记录</th><th>处理措施</th></tr></thead>
+<tbody>
+<tr><td>17:10</td><td>一层大厅、走廊</td><td>正常。地面已清扫，垃圾桶已更换。</td><td>—</td></tr>
+<tr><td>17:45</td><td>二层教室201-208</td><td>正常。201教室投影仪未关，已手动关闭。</td><td>已处理</td></tr>
+<tr><td>18:30</td><td>二层卫生间</td><td>正常。男卫第二个水龙头滴水，已标记。</td><td>已报修</td></tr>
+<tr><td>19:15</td><td>三层语音室</td><td>正常。306空调未关，已关闭。</td><td>已处理</td></tr>
+<tr><td>20:00</td><td>三层楼梯间</td><td>正常。防火门关闭状态。</td><td>—</td></tr>
+<tr><td>20:45</td><td>四层走廊</td><td>正常。402教室黑板留有板书。</td><td>—</td></tr>
+<tr><td>22:00</td><td>四层自习室（408）</td><td>灯光开启，室内无人。靠窗桌面遗留个人物品。</td><td>见下</td></tr>
+<tr><td>22:30</td><td>四层自习室（408）</td><td class="hw">复查自习室，室内仍无人。遗留物品：<br>① 黑色硬壳笔记本×1（封面内页有手写姓名）<br>② 蓝色保温杯×1<br>③ 白色充电宝×1（带USB数据线）<br>④ 白色耳机×1<br>⑤ 黑色中性笔×2<br>⑥ 手电筒×1（已拆封，电池已装入）</td><td>物品已移交一楼值班岗亭，登记编号SW-1211-004</td></tr>
+<tr><td>23:10</td><td>四层及夹层</td><td>接值班班长通知，配合封闭管控。警戒线已设置。</td><td>已配合</td></tr>
+</tbody></table>
+<div class="tbl-note">值班班长确认：陈志强 · 台账归档日期：2003-12-12 · 本记录为原始巡查台账扫描件</div>
+</div>
+
+<!-- repair -->
+<div class="sub-content" id="security-sub-repair">
+<div class="tbl-cap">校园设施维修登记表</div><div class="tbl-sub">登记期间：2003年12月 · 登记部门：后勤管理处维修科</div>
+<div class="tbl-wrap"><table class="gov-table">
+<thead><tr><th>编号</th><th>报修位置</th><th>故障描述</th><th>等级</th><th>报修时间</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>WX2003120105</td><td>第一食堂二层排烟管道</td><td>排烟不畅有异响</td><td>中</td><td>12-01</td><td>已修复</td></tr>
+<tr><td>WX2003120307</td><td>7号公寓3层西侧卫生间</td><td>冲水阀损坏漏水</td><td>中</td><td>12-03</td><td>已修复</td></tr>
+<tr><td>WX2003120412</td><td>第二教学楼202教室</td><td>投影仪画面偏色</td><td>低</td><td>12-04</td><td>已修复</td></tr>
+<tr><td>WX2003120603</td><td>图书馆三楼阅览区</td><td>空调制热效果差</td><td>中</td><td>12-06</td><td>待维修</td></tr>
+<tr><td>WX2003120809</td><td>行政楼四层走廊</td><td>天花板松动有脱落风险</td><td>中</td><td>12-08</td><td>已修复</td></tr>
+<tr><td>WX2003120914</td><td>第二食堂冷藏库</td><td>压缩机异响温度波动</td><td>高</td><td>12-09</td><td>已修复</td></tr>
+<tr><td>WX2003121201</td><td>实训楼四层东侧夹层</td><td>照明线路损坏，区域无照明，视觉盲区</td><td>高</td><td>12-12 08:15</td><td>已封闭</td></tr>
+<tr><td>WX2003121202</td><td>实训楼四层东侧夹层</td><td>楼梯台阶破损，部分踏步板松动缺失</td><td>高</td><td>12-12 08:15</td><td>已封闭</td></tr>
+<tr><td>WX2003121203</td><td>实训楼四层东侧夹层</td><td>该区域无监控覆盖，存在安防盲区</td><td>高</td><td>12-12 08:16</td><td>已上报</td></tr>
+<tr><td>WX2003121204</td><td>7号公寓2层走廊</td><td>走廊灯闪烁需更换</td><td>低</td><td>12-12</td><td>待维修</td></tr>
+</tbody></table></div>
+<div style="margin-top:6px;padding:8px 10px;background:#f4f6f9;border:1px solid #ddd"><p style="font-size:12px;color:#333;margin:0"><b>维修科备注（12-12 08:20）：</b>WX2003121201—1203涉及实训楼四层东侧夹层，照明损坏、台阶破损、监控缺失叠加，根据《校园安全管理规定》第二十一条，立即对该区域封闭整改。维修排期待定。封闭期间禁止一切人员进入。责任单位：后勤管理处维修科。</p></div>
+</div>
+
+<!-- guard (NEW CLUE) -->
+<div class="sub-content" id="security-sub-guard">
+<div class="tbl-cap">安保值班日志</div><div class="tbl-sub">日期：2003年12月11日 · 值班人：陈志强 · 班次：夜班（18:00—次日06:00）</div>
+<table class="scan-table">
+<thead><tr><th>时间</th><th>巡查位置</th><th>情况记录</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>18:00</td><td>实训楼大厅</td><td>到岗接班。与白班交接，无异常情况。</td><td></td></tr>
+<tr><td>19:00</td><td>实训楼一层至三层</td><td>例行巡查，各楼层教室基本已关闭，走廊灯正常。无异常。</td><td></td></tr>
+<tr><td>20:05</td><td>实训楼整体</td><td>开始晚间第二轮巡查。闸机刷卡记录显示有少数学生仍在楼内自习。</td><td>刷卡入楼</td></tr>
+<tr><td>20:30</td><td>实训楼二层至三层</td><td>巡查二层全部教室及三层语音室区域，灯光已关闭，门窗锁定。无异常。</td><td></td></tr>
+<tr><td>21:00</td><td>实训楼四层</td><td>巡查四层。408自习室有一名学生（后查为韩逸飞，法语2301班），已提醒快到闭楼时间。408室内另有一书包但未见人，以为去卫生间。走廊灯已全部开启。</td><td></td></tr>
+<tr><td>21:10</td><td>四层东侧夹层通道门</td><td>夹层通道门处于关闭状态。因该区域非日常开放教室，属设备检修通道，按制度未进入巡查。未发现异常声响。</td><td>未开锁进入</td></tr>
+<tr><td>21:30</td><td>实训楼大厅</td><td>最后一名学生（韩逸飞）刷卡出楼。确认楼内无其他学生逗留。准备关闭大楼。</td><td>刷卡出楼</td></tr>
+<tr><td>23:00</td><td>实训楼整体</td><td>接上级通知，配合四层及以上区域临时封闭工作。设置警戒线。封闭期间禁止人员进入。</td><td></td></tr>
+</tbody></table>
+<div class="tbl-note">值班日志审核：保卫处 · 归档日期：2003-12-12</div>
+</div>
+
+</div></div></section>
+
+<!-- ===== INFO ===== -->
+<section class="page" id="page-info"><div class="page-cols">
+<div class="sidebar" id="sidebar-info"><div class="sidebar-title">信息中心</div>
+<a data-sub="news" class="sub-on">校园新闻</a>
+<a data-sub="calendar">校历</a>
+<a data-sub="rules">校园制度</a>
+</div>
+<div class="content-area" id="content-info">
+
+<!-- news -->
+<div class="sub-content active" id="info-sub-news">
+<div class="tbl-cap">校园新闻</div>
+<div id="newsListView">
+<ul class="news-list" style="margin-bottom:8px">
+<li><a href="javascript:void(0)" onclick="showNews(1)">我校学子在2003年全国大学生英语竞赛中荣获佳绩</a><span class="ndate">12-10</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(2)">第二十届校园文化节圆满落幕</a><span class="ndate">12-09</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(3)">校领导带队检查期末校园安全与后勤保障工作</a><span class="ndate">12-11</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(4)">关于实训教学楼部分区域封闭改造的情况说明</a><span class="ndate">12-12</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(5)">我校召开学生安全教育专题工作会议</a><span class="ndate">12-12</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(6)" style="color:#b82222">学校积极配合警方全力搜寻失联学生 已持续一周</a><span class="ndate">12-17</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(7)">关于搜寻工作的阶段性情况通报</a><span class="ndate">12-15</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(8)">关于开展2003年度教职工年度考核工作的通知</a><span class="ndate">12-08</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(9)">我校教师在外研社"教学之星"大赛中获佳绩</a><span class="ndate">12-06</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(10)">外国语学院举办"外语教育与信息技术"研讨会</a><span class="ndate">12-06</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(11)">关于2003-2004第二学期公共选修课选课的通知</a><span class="ndate">12-05</span></li>
+<li><a href="javascript:void(0)" onclick="showNews(12)">我校与日本京都外国语大学签署合作交流协议</a><span class="ndate">12-04</span></li>
+</ul>
+</div>
+<div id="newsDetailView" style="display:none">
+<div class="news-art"><div class="art-hd"><h2 id="newsTitle"></h2><div class="meta" id="newsMeta"></div></div><div class="art-body" id="newsBody"></div></div>
+<p style="margin-top:14px;padding-top:10px;border-top:1px solid #ddd"><a href="javascript:void(0)" onclick="backToNewsList()" style="font-size:12px;color:#003377">← 返回新闻列表</a></p>
+</div>
+</div>
+
+<!-- calendar -->
+<div class="sub-content" id="info-sub-calendar">
+<div class="tbl-cap">2003-2004学年第一学期校历（期末阶段）</div>
+<table class="cal-table">
+<caption>2003年12月</caption>
+<thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr>
+<tr><td>8<span class="cal-note">安全例会</span></td><td>9</td><td>10</td><td>11<span class="cal-note">实训楼封闭</span></td><td>12</td><td>13</td><td>14</td></tr>
+<tr><td>15<span class="cal-note">选课开始</span></td><td>16</td><td>17</td><td>18</td><td>19</td><td>20<span class="cal-note">选课截止</span></td><td>21</td></tr>
+<tr><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td></tr>
+<tr><td>29<span class="cal-note">期末考试</span></td><td>30<span class="cal-note">期末考试</span></td><td>31</td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+<p style="font-size:11px;color:#666;margin-top:4px">寒假：2004年1月1日—2月15日 · 2月16日正式上课</p>
+</div>
+
+<!-- rules (NEW CLUE: leave policy) -->
+<div class="sub-content" id="info-sub-rules">
+<div class="tbl-cap">校园制度文件（节选）</div>
+<div class="rule-doc">
+<h4>江城市外国语学院学生请销假管理制度</h4>
+<p style="color:#666;font-size:12px">（2002年9月修订版 · 校发〔2002〕67号）</p>
+<p><b>第三章 事假审批</b></p>
+<p>第十二条 学生因个人事务需离校的，须提前至少1个工作日向辅导员提交书面请假申请，说明请假事由、离校时间、去向地址及联系方式。</p>
+<div class="highlight-rule">
+<b>第十五条 学生因事假离校的，辅导员须在批准请假后2小时内电话联系学生家长（或法定监护人）进行核实确认，并在请假审批表"家长确认"栏签字备案。未经家长确认的事假申请，视同未完成审批程序，学生不得离校。</b>
+</div>
+<p><b>第四章 销假</b></p>
+<p>第十八条 学生返校后须在24小时内向辅导员当面销假。逾期未销假者，按旷课处理。</p>
+<p><b>第五章 附则</b></p>
+<p>第二十二条 本制度适用于全校全日制本专科学生。各二级学院可根据本制度制定实施细则，报学生工作处备案。</p>
+</div>
+<div class="rule-doc" style="margin-top:16px">
+<h4>实训教学楼安全管理制度（节选）</h4>
+<p style="color:#666;font-size:12px">（2001年5月制定 · 后勤发〔2001〕12号）</p>
+<p><b>第八条</b> 实训教学楼四层夹层为设备管道通道及消防应急区域，非日常教学开放空间。学生未经批准不得进入该区域。夹层通道门日常保持锁闭状态，钥匙由楼宇值班室统一管理。</p>
+<p><b>第九条</b> 楼宇值班安保人员每日至少巡查各楼层一次。四层夹层区域因非开放性质，纳入每周一次重点区域专项检查范围，不纳入每日常规巡查路线。</p>
+</div>
+</div>
+
+</div></div></section>
+
+<!-- ===== FORUM ===== -->
+<section class="page" id="page-forum"><div class="page-cols">
+<div class="sidebar" id="sidebar-forum"><div class="sidebar-title">校园论坛</div>
+<a data-sub="chat" class="sub-on">综合闲聊</a>
+<a data-sub="study">学业板块</a>
+<a data-sub="feedback">校园反馈</a>
+</div>
+<div class="content-area" id="content-forum">
+
+<!-- ====== 综合闲聊 ====== -->
+<div class="sub-content active" id="forum-sub-chat">
+<div class="tbl-cap">综合闲聊 <span style="float:right;font-size:12px;font-weight:normal"><a href="javascript:void(0)" onclick="alert('发帖功能需登录校园统一认证账号。请使用学号/工号登录后操作。')" style="color:#003377">＋ 发新帖</a></span></div>
+<table class="tieba-list"><thead><tr><th style="width:55%">标题</th><th style="width:15%">作者</th><th style="width:8%">回复</th><th style="width:22%">最后回复</th></tr></thead><tbody>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-1')">昨天晚上实训楼突然封了，不知道发生什么事</a> <span style="color:#b82222;font-size:10px">[锁]</span></td><td>匿名用户</td><td>5</td><td>12-12 09:48</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-2')">实训楼四楼过道晚上太黑了 走路很危险</a></td><td>英语系学生</td><td>4</td><td>12-08 09:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-3')">快期末了大家复习得怎么样</a></td><td>迷茫的大二</td><td>8</td><td>12-10 22:15</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-4')">有没有人一起拼车去火车站</a></td><td>想回家的孩子</td><td>3</td><td>12-09 19:40</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-5')">有人知道寒假宿舍最晚住到哪天吗</a></td><td>不想回家的</td><td>4</td><td>12-11 16:30</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-6')">毕业学长回来看看 学校还是老样子</a></td><td>02届老学长</td><td>6</td><td>12-08 20:10</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-7')">有没有人一起打篮球的 周末约起</a></td><td>篮球少年</td><td>7</td><td>12-07 17:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-8')">寻人：有谁认识商务英语2303班的张梦琪吗</a></td><td>着急的家属</td><td>6</td><td>12-13 14:30</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('chat','tb-chat-9')">实训楼东侧最近总有一股怪味 打扫了还是有</a></td><td>鼻子灵敏的人</td><td>8</td><td>12-16 19:00</td></tr>
+</tbody></table>
+
+<!-- Post 1: Locked thread -->
+<div id="tb-chat-1" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">匿名用户</span> <span class="f-time">2003-12-12 09:15</span> <span style="color:#b82222;font-size:10px">【管理员已锁定】</span></div><div class="f-body">昨天晚上大概11点左右 实训楼突然封了四楼以上 还有保卫处的人在门口守着 有谁知道怎么回事吗 今天上课都被调去二教了</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">英语系小王</span> <span class="f-time">09:22</span></div><div class="f-body">听说是有安全隐患 需要检修</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">游客</span> <span class="f-time">09:30</span></div><div class="f-body">不太对劲吧 昨晚好像看到东门那边有救护车 不知道跟这个有没有关系...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">路人甲</span> <span class="f-time">09:35</span></div><div class="f-body">楼上别乱说 官方说了是正常检修 不要瞎猜</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">4楼</span> <span class="f-user">好奇宝宝</span> <span class="f-time">09:40</span></div><div class="f-body">而且今天一整天四楼的课全换了教室 正常检修需要这么急吗...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">5楼</span> <span class="f-user">游客</span> <span class="f-time">09:45</span></div><div class="f-body">怎么突然不能回复了？</div></div>
+<div class="t-floor" style="background:#fff8f0"><div class="f-head"><span class="f-no">管理员</span> <span class="f-user">论坛管理员</span> <span class="f-time">09:48</span></div><div class="f-body">本话题涉及内容未经学校确认 根据论坛管理规定 对该帖执行锁定操作 请各位同学不要传播未经核实的信息 不信谣不传谣</div></div>
+</div>
+
+<!-- Post 2: Dark corridor KEY CLUE -->
+<div id="tb-chat-2" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">英语系学生</span> <span class="f-time">2003-12-07 20:30</span></div><div class="f-body">实训楼四楼东侧有一段走廊 晚上特别暗 好几盏灯感觉坏了好久了一直没人修 地板也不是很平 走路一快就容易被绊到 有没有人跟学校反映过这个啊 真的很危险</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">经常去实训楼的</span> <span class="f-time">20:45</span></div><div class="f-body">是的！！特别是最东边那个拐角 晚上自习完出来得小心翼翼的 每次路过都怕摔</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">日专学生</span> <span class="f-time">21:02</span></div><div class="f-body">我上周在那差点扭到脚 太黑了 扶着墙走的 而且那边好像有个门 也不知道通哪里的</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">热心同学</span> <span class="f-time">21:15</span></div><div class="f-body">建议打后勤电话反映一下 025-12345678转8023 我之前报修过一次走廊灯 两天就修好了</div></div>
+<div class="t-floor" style="background:#fff8f0"><div class="f-head"><span class="f-no">4楼</span> <span class="f-user">后勤管理处</span> <span class="f-time">12-08 09:00</span></div><div class="f-body">感谢同学反馈。该问题已登记，相关区域照明线路老化问题已在排查计划中。已反馈给后勤管理处维修科，后续将统一处理。请同学们在此期间注意安全，尽量选择照明充足区域通行。</div></div>
+</div>
+
+<!-- Posts 3-7 normal -->
+<div id="tb-chat-3" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">迷茫的大二</span> <span class="f-time">2003-12-10 21:30</span></div><div class="f-body">马上要期末考试了 还有好几科没复习 有没有一起泡图书馆的兄弟姐妹~</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">学习达人</span> <span class="f-time">21:35</span></div><div class="f-body">图书馆三楼自习区每天都有很多人 环境挺好的 早上八点去一般还有位置</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">大二学姐</span> <span class="f-time">21:40</span></div><div class="f-body">赶紧开始复习吧 别等到最后一周再突击 血的教训...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">同病相怜</span> <span class="f-time">22:00</span></div><div class="f-body">我也在图书馆 三楼东区 可以一起 一个人看书老想玩手机</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">4楼</span> <span class="f-user">过来人</span> <span class="f-time">22:15</span></div><div class="f-body">其实实训楼408自习室也不错 开到晚上十点 人比图书馆少 不过最近那边有点冷清</div></div>
+</div>
+<div id="tb-chat-4" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">想回家的孩子</span> <span class="f-time">2003-12-09 19:00</span></div><div class="f-body">1月1号早上要去火车站坐车回家 有没有一起拼车的 我在9号楼 一个人打车太贵了~</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">同路人</span> <span class="f-time">19:20</span></div><div class="f-body">我1号下午的火车 不过早上走也行 可以一起</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">本地人</span> <span class="f-time">19:40</span></div><div class="f-body">建议坐公交 校门口坐18路直达火车站 才1块钱 就是慢了点</div></div>
+</div>
+<div id="tb-chat-5" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">不想回家的</span> <span class="f-time">2003-12-11 15:00</span></div><div class="f-body">有没有人知道寒假宿舍最晚可以住到哪天 想在这边多待几天 不想那么早回去</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">宿管阿姨的小帮手</span> <span class="f-time">15:20</span></div><div class="f-body">好像是12月31号之前必须离校 具体看楼下公告栏贴的通知 实在有特殊情况可以找辅导员申请留宿</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">不想回家的</span> <span class="f-time">16:30</span></div><div class="f-body">好的谢谢~我去问问辅导员</div></div>
+</div>
+<div id="tb-chat-6" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">02届老学长</span> <span class="f-time">2003-12-08 18:00</span></div><div class="f-body">毕业一年了 今天回来看了看 学校还是老样子 实训楼那边好像又在搞装修？在校的学弟学妹们加油啊~</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">大三老油条</span> <span class="f-time">18:30</span></div><div class="f-body">学长好~ 实训楼不是装修 听说是最近在安全排查</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">02届老学长</span> <span class="f-time">20:10</span></div><div class="f-body">原来如此 当年我在的时候就觉得那楼有些地方挺旧的 希望学校早点修好吧</div></div>
+</div>
+<div id="tb-chat-7" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">篮球少年</span> <span class="f-time">2003-12-07 14:00</span></div><div class="f-body">周末有没有人一起打篮球的 下午三点篮球场见 好久没打了手痒~</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">体育生</span> <span class="f-time">14:30</span></div><div class="f-body">来 算我一个 不过我可能三点半才到</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">重在参与</span> <span class="f-time">14:50</span></div><div class="f-body">我也来 虽然打得不怎么样哈哈 人多热闹</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">篮球少年</span> <span class="f-time">17:00</span></div><div class="f-body">今天打得挺爽的 下次继续约~ 来了五个人 刚好凑一队半</div></div>
+</div>
+<!-- Post 8: 寻人 (NEW) -->
+<div id="tb-chat-8" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">着急的家属</span> <span class="f-time">2003-12-13 14:00</span></div><div class="f-body">请问有没有人认识商务英语2303班的张梦琪 我是她家里人 12月11号晚上之后就一直联系不上她了 学校说她请假离校了但是她根本没有跟家里说过要请假 如果有同学在12月11号晚上见过她 或者在实训楼附近看到过什么异常 麻烦联系我 电话138xxxxxxx 必有重谢</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">同班同学</span> <span class="f-time">14:15</span></div><div class="f-body">我是她同班同学 11号下午还一起上课的 她说晚上要去实训楼自习 之后就没见过了 辅导员让我们不要私下讨论 但我觉得...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">游客</span> <span class="f-time">14:20</span></div><div class="f-body">不是已经发通知说她请假了吗 怎么家里人还在找人 到底什么情况...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">知情人</span> <span class="f-time">14:25</span></div><div class="f-body">我那天晚上在图书馆 大概10点多路过实训楼 看到东门那边停了辆救护车 还有一些人在那边 当时没多想 现在想想有点不对劲</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">4楼</span> <span class="f-user">着急的家属</span> <span class="f-time">14:30</span></div><div class="f-body">@知情人 您说的非常重要 能私聊我吗 或者打我电话 我们家属现在什么都不清楚 学校什么都不跟我们说 只说人请假走了 急死了</div></div>
+<div class="t-floor" style="background:#fff8f0"><div class="f-head"><span class="f-no">管理员</span> <span class="f-user">论坛管理员</span> <span class="f-time">14:45</span></div><div class="f-body">请各位同学注意，涉及个人隐私和未经学校确认的信息请勿在论坛公开讨论。如有线索建议直接与学生工作处联系（025-12345678转8020），由学校统一协调处理。本话题暂不锁定，请理性发言。</div></div>
+</div>
+<!-- Post 9: Strange smell (NEW) -->
+<div id="tb-chat-9" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">鼻子灵敏的人</span> <span class="f-time">2003-12-16 18:30</span></div><div class="f-body">实训楼东侧楼梯间那一带 最近几天一直有一股很奇怪的味道 说不上来是什么 反正不好闻 保洁阿姨好像拖过地了还是有 有没有人也闻到了</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">同感</span> <span class="f-time">18:45</span></div><div class="f-body">闻到了！！我周一去实训楼上课就感觉不对 东侧一楼到二楼那个拐角味道特别重 一开始以为是下水道反味 但是现在都过了好几天了还在</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">保洁阿姨辛苦</span> <span class="f-time">18:50</span></div><div class="f-body">我也闻到了 今天看到保洁阿姨在那反复拖了好几遍 还喷了消毒水 但是那股味道还是隐约能闻到 不像普通的下水道味...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">胆小的孩子</span> <span class="f-time">19:00</span></div><div class="f-body">别说了别说了 我现在都不敢一个人走东侧楼梯了 绕到西侧走 虽然远一点 联想到最近实训楼封了四楼 总觉得不太对...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">4楼</span> <span class="f-user">理性分析</span> <span class="f-time">19:10</span></div><div class="f-body">应该是封闭区域在施工 可能有涂料或者胶水之类的味道吧 而且冬天通风不好 味道散不出去 大家不要瞎联想</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">5楼</span> <span class="f-user">真相帝</span> <span class="f-time">19:15</span></div><div class="f-body">施工的味道和那种味道能一样吗 而且为什么偏偏是最近才有的 之前实训楼又不是没施工过 从来没有过这种味道...</div></div>
+</div>
+</div>
+
+<!-- ====== 学业板块 ====== -->
+<div class="sub-content" id="forum-sub-study">
+<div class="tbl-cap">学业板块 <span style="float:right;font-size:12px;font-weight:normal"><a href="javascript:void(0)" onclick="alert('发帖功能需登录校园统一认证账号。请使用学号/工号登录后操作。')" style="color:#003377">＋ 发新帖</a></span></div>
+<table class="tieba-list"><thead><tr><th style="width:55%">标题</th><th style="width:15%">作者</th><th style="width:8%">回复</th><th style="width:22%">最后回复</th></tr></thead><tbody>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-1')">求英语专四备考资料推荐 谢谢大家</a></td><td>英语2302</td><td>12</td><td>12-09 10:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-2')">二外日语选修课怎么样 老师给分高吗</a></td><td>选课困难症</td><td>6</td><td>12-06 21:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-3')">翻译课期末论文选题讨论 来交流一下</a></td><td>翻译2301-朱</td><td>4</td><td>12-05 23:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-4')">英语听力怎么提高啊 好焦虑</a></td><td>听力困难户</td><td>8</td><td>12-04 19:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-5')">求分享西方文化概论笔记 有偿也行</a></td><td>临时抱佛脚</td><td>3</td><td>12-03 22:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('study','tb-stu-6')">法语发音好难 有没有什么技巧</a></td><td>法语菜鸟</td><td>5</td><td>12-02 16:40</td></tr>
+</tbody></table>
+<div id="tb-stu-1" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">英语2302</span> <span class="f-time">2003-12-08 14:00</span></div><div class="f-body">明年就要考专四了 有没有学长学姐推荐一下好用的复习资料 最好是有真题的那种</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">大四学长</span> <span class="f-time">12-08 15:20</span></div><div class="f-body">华研外语那套真题不错 还有星火的词汇书也推荐 我当时就是靠这两套过的</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">英语系助教</span> <span class="f-time">12-09 10:00</span></div><div class="f-body">可以来英语系办公室找我 我这边有一些整理的资料可以分享 免费的不收费~</div></div>
+</div>
+<div id="tb-stu-2" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">选课困难症</span> <span class="f-time">2003-12-06 15:00</span></div><div class="f-body">下学期想选日语当二外 不知道任课老师怎么样 考试难不难 有没有学长学姐给点建议</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">日语2301</span> <span class="f-time">12-06 14:30</span></div><div class="f-body">我们日语专业的老师都很nice的 选修课应该不会太难 平时认真听课做作业基本都能过</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">过来人</span> <span class="f-time">12-06 21:00</span></div><div class="f-body">上学期选过 老师挺温柔的 期末考试是闭卷 但是考前会划重点</div></div>
+</div>
+<div id="tb-stu-3" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">翻译2301-朱</span> <span class="f-time">2003-12-05 20:00</span></div><div class="f-body">翻译课期末要交一篇3000字的论文 大家有没有好的选题方向推荐 完全没头绪...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">学霸本霸</span> <span class="f-time">12-05 21:00</span></div><div class="f-body">建议做中英文化差异对翻译的影响 资料好找 而且写起来不容易跑题</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">翻译2301-朱</span> <span class="f-time">12-05 23:00</span></div><div class="f-body">谢谢 我回去查查资料~</div></div>
+</div>
+<div id="tb-stu-4" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">听力困难户</span> <span class="f-time">2003-12-04 16:00</span></div><div class="f-body">英语听力真的好难 每次听写都错一堆 有没有什么提高的方法 感觉自己快绝望了</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">英语大神</span> <span class="f-time">12-04 17:00</span></div><div class="f-body">每天听VOA慢速英语 坚持一个月效果很明显 我大一的时候也听不懂 就是这样练上来的</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">同款困难</span> <span class="f-time">12-04 18:00</span></div><div class="f-body">你不是一个人...我也觉得听力最难 每次考试都靠阅读拉分</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">英语系助教</span> <span class="f-time">12-04 19:00</span></div><div class="f-body">语音室有听力材料可以借 每天坚持听半小时 比临时突击效果好得多</div></div>
+</div>
+<div id="tb-stu-5" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">临时抱佛脚</span> <span class="f-time">2003-12-03 20:00</span></div><div class="f-body">西方文化概论快考试了 上课没怎么记笔记 有没有人愿意分享的 请你喝奶茶！</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">笔记达人</span> <span class="f-time">12-03 21:00</span></div><div class="f-body">我有 私聊我吧 考试重点我都标了 奶茶就不用了 都是同学~</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">临时抱佛脚</span> <span class="f-time">12-03 22:00</span></div><div class="f-body">太感谢了！！私聊你啦</div></div>
+</div>
+<div id="tb-stu-6" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">法语菜鸟</span> <span class="f-time">2003-12-02 15:00</span></div><div class="f-body">法语发音好难啊 特别是那个小舌音 练了一周了还是发不出来 有没有什么技巧</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">法语2301</span> <span class="f-time">12-02 15:30</span></div><div class="f-body">含一口水 仰头练 虽然有点搞笑但是真的有用 我们老师教的</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">法语菜鸟</span> <span class="f-time">12-02 16:40</span></div><div class="f-body">哈哈好的我试试 谢谢~</div></div>
+</div>
+</div>
+
+<!-- ====== 校园反馈 ====== -->
+<div class="sub-content" id="forum-sub-feedback">
+<div class="tbl-cap">校园反馈 <span style="float:right;font-size:12px;font-weight:normal"><a href="javascript:void(0)" onclick="alert('发帖功能需登录校园统一认证账号。请使用学号/工号登录后操作。')" style="color:#003377">＋ 发新帖</a></span></div>
+<table class="tieba-list"><thead><tr><th style="width:55%">标题</th><th style="width:15%">作者</th><th style="width:8%">回复</th><th style="width:22%">最后回复</th></tr></thead><tbody>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-1')">食堂最近菜量越来越少了 价格没变</a></td><td>吃货一枚</td><td>15</td><td>12-10 18:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-2')">图书馆暖气开得太足了 能不能调低点</a></td><td>爱泡图书馆的</td><td>5</td><td>12-08 20:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-3')">九号楼三楼洗衣机E02报错 好几天了</a></td><td>9号楼住户</td><td>3</td><td>12-07 09:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-4')">建议在实训楼一楼加个自动售货机</a></td><td>常驻实训楼</td><td>4</td><td>12-04 10:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-5')">建议延长自习室开放时间到11点</a></td><td>考研狗</td><td>8</td><td>12-05 22:00</td></tr>
+<tr><td><a href="javascript:void(0)" onclick="showForumThread('feedback','tb-fb-6')">九号楼下垃圾桶太少了 经常满出来</a></td><td>爱干净的好孩子</td><td>2</td><td>12-01 15:00</td></tr>
+</tbody></table>
+<div id="tb-fb-1" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">吃货一枚</span> <span class="f-time">2003-12-10 12:00</span></div><div class="f-body">最近第一食堂打菜的分量明显变少了 尤其是肉类窗口 一份红烧肉就几块 价格没变 分量缩水 希望学校管管</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">同感</span> <span class="f-time">12:30</span></div><div class="f-body">同意 而且米饭也越来越硬了 是不是换了米</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">吃土少女</span> <span class="f-time">14:00</span></div><div class="f-body">二食堂的菜量还行 就是远了点 懒得走</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">3楼</span> <span class="f-user">吃货一枚</span> <span class="f-time">18:00</span></div><div class="f-body">今天去二食堂试了下 确实比一食堂好一点 以后就多走几步路吧...</div></div>
+</div>
+<div id="tb-fb-2" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">爱泡图书馆的</span> <span class="f-time">2003-12-08 16:00</span></div><div class="f-body">图书馆自习室暖气太热了 坐着直冒汗 能不能调低一点 冬天不是应该温暖舒适吗 这都快成桑拿了</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">怕热的胖子</span> <span class="f-time">17:00</span></div><div class="f-body">深有同感 我现在都坐窗边 稍微凉快一点</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">怕冷的瘦子</span> <span class="f-time">20:00</span></div><div class="f-body">我觉得刚好啊...可能是每个人体感不一样吧</div></div>
+</div>
+<div id="tb-fb-3" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">9号楼住户</span> <span class="f-time">2003-12-06 18:00</span></div><div class="f-body">九号楼三楼的公共洗衣机E02报错 已经好几天了 不知道什么时候能修好 四楼洗衣机排队排到天荒地老</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">同楼战友</span> <span class="f-time">19:00</span></div><div class="f-body">是的！！我昨天抱着一桶衣服爬了四楼 结果四楼的也有人在用 又等了半小时...</div></div>
+<div class="t-floor" style="background:#fff8f0"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">后勤管理处</span> <span class="f-time">12-07 09:00</span></div><div class="f-body">已登记，维修人员本周内上门处理。</div></div>
+</div>
+<div id="tb-fb-4" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">常驻实训楼</span> <span class="f-time">2003-12-03 15:00</span></div><div class="f-body">实训楼一楼能不能加一台自动售货机 自习到一半想喝水都没地方买 每次都跑回宿舍太麻烦了</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">赞同</span> <span class="f-time">16:00</span></div><div class="f-body">顶 有时候自习饿了想吃点零食也没地方买 希望学校考虑一下</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">实用主义者</span> <span class="f-time">12-04 10:00</span></div><div class="f-body">其实可以在教学楼每层放一个饮水机 比售货机更实用 还便宜</div></div>
+</div>
+<div id="tb-fb-5" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">考研狗</span> <span class="f-time">2003-12-05 20:00</span></div><div class="f-body">实训楼自习室十点就关了 能不能延长到十一点 十点感觉刚开始进入状态就赶人了...</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">夜猫子</span> <span class="f-time">21:00</span></div><div class="f-body">支持 十点真的太早了 图书馆也是九点半就赶人</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">2楼</span> <span class="f-user">过来人</span> <span class="f-time">22:00</span></div><div class="f-body">其实可以回宿舍自习 就是环境差了点 不过总比没有好</div></div>
+</div>
+<div id="tb-fb-6" class="tieba-thread" style="display:none"><div class="t-floor"><div class="f-head"><span class="f-no">楼主</span> <span class="f-user">爱干净的好孩子</span> <span class="f-time">2003-12-01 14:00</span></div><div class="f-body">九号楼下垃圾桶太少了 经常满出来 风一吹垃圾到处飞 能不能多加几个</div></div>
+<div class="t-floor"><div class="f-head"><span class="f-no">1楼</span> <span class="f-user">物业小能手</span> <span class="f-time">15:00</span></div><div class="f-body">已经跟物业反映了 说是会尽快增加 不过大家也要注意垃圾分类哈</div></div>
+</div>
+</div>
+
+</div></div></section>
+
+<!-- ===== MAILBOX ===== -->
+<section class="page" id="page-mailbox">
+<div class="tbl-cap">校长信箱 · 公开回复列表</div>
+<div class="tbl-sub">以下为经校长办公室审核后可公开回复的来信处理情况，点击信件查看详情</div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-1');d.style.display=d.style.display==='none'?'block':'none'" style="background:#f4f6f9;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312001 &nbsp; 关于食堂菜品价格的意见 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-01 → 12-03</span>
+</div>
+<div id="mail-detail-1" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#999;margin-bottom:8px"><b>来信原文：</b></p>
+<p style="font-size:13px;line-height:1.9;margin-bottom:14px;color:#333">尊敬的校领导：<br>您好。我是本校一名大三学生。最近一段时间发现第一食堂部分窗口的菜品份量较开学初有明显减少，尤其是肉类菜品，但价格并未相应调整。希望学校能关注食堂饭菜质量与价格问题，保障学生基本生活需求。谢谢。</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-03）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学你好，感谢你对学校后勤工作的关心和监督。你反映的食堂菜品份量问题已收悉，学校已责成后勤管理处对第一食堂各窗口进行核查。如发现确实存在份量缩水问题，将要求经营方限期整改。学校始终重视师生饮食保障工作，后续将加强日常监督检查。再次感谢你的来信。——校长办公室</p>
+</div></div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-2');d.style.display=d.style.display==='none'?'block':'none'" style="background:#f4f6f9;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312003 &nbsp; 图书馆开放时间建议 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-03 → 12-05</span>
+</div>
+<div id="mail-detail-2" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#999;margin-bottom:8px"><b>来信原文：</b></p>
+<p style="font-size:13px;line-height:1.9;margin-bottom:14px;color:#333">尊敬的校领导：<br>您好。建议图书馆将周末闭馆时间从目前的下午5点延长至晚上8点。周末很多同学希望利用完整时间复习备考，5点闭馆确实有些早。谢谢考虑。</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-05）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学你好，感谢你的建议。图书馆开放时间的设置需综合考虑安保人员配置、能源消耗、读者实际需求等多方面因素。学校已将你的建议转交图书馆研究讨论，将在下学期开放安排中统筹考虑。欢迎继续为学校发展建言献策。——校长办公室</p>
+</div></div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-3');d.style.display=d.style.display==='none'?'block':'none'" style="background:#f4f6f9;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312005 &nbsp; 关于增设电动车充电桩的建议 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-05 → 12-08</span>
+</div>
+<div id="mail-detail-3" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#999;margin-bottom:8px"><b>来信原文：</b></p>
+<p style="font-size:13px;line-height:1.9;margin-bottom:14px;color:#333">尊敬的校领导：<br>您好。目前校内骑电动车的同学越来越多，但充电桩数量有限，经常出现排队充电的情况。建议在学生公寓区域增设一批充电桩，方便师生绿色出行。谢谢。</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-08）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学你好，建议已收悉。电动车充电设施的完善是学校后勤保障工作的重要内容。后勤管理处已对校内充电需求进行了摸底统计，增设充电桩已纳入明年校园基础设施改善计划。感谢你的建议。——校长办公室</p>
+</div></div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-4');d.style.display=d.style.display==='none'?'block':'none'" style="background:#f4f6f9;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312007 &nbsp; 关于教学楼楼道照明的反映 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-07 → 12-09</span>
+</div>
+<div id="mail-detail-4" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#999;margin-bottom:8px"><b>来信原文：</b></p>
+<p style="font-size:13px;line-height:1.9;margin-bottom:14px;color:#333">尊敬的校领导：<br>您好。我想反映一下实训教学楼部分走廊照明不足的问题。四楼东侧区域有几盏灯已经坏了一段时间，晚上经过时光线很暗，地面也有些不太平整，存在安全隐患。希望学校尽快安排维修。谢谢。</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-09）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学你好，感谢你对校园安全工作的关注。你反映的实训楼走廊照明问题，学校已通知后勤管理处维修科进行现场排查。经查，相关区域照明线路老化确需维修，已列入修缮计划。维修完成前，请同学们尽量选择照明充足区域通行，注意脚下安全。——校长办公室</p>
+</div></div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-5');d.style.display=d.style.display==='none'?'block':'none'" style="background:#f4f6f9;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312010 &nbsp; 关于学生宿舍热水供应的问题 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-10 → 12-11</span>
+</div>
+<div id="mail-detail-5" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#999;margin-bottom:8px"><b>来信原文：</b></p>
+<p style="font-size:13px;line-height:1.9;margin-bottom:14px;color:#333">尊敬的校领导：<br>您好。入冬以来，9号学生公寓晚间热水供应不够稳定，晚上9点以后水温明显偏凉。希望学校检查一下热水系统，保障同学们冬季正常用水。谢谢。</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-11）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学你好，来信收悉。学校已安排后勤管理处对9号公寓热水供应系统进行检修排查。初步判断为供热管道末端压力不足所致，维修人员正在处理中。预计12月中旬完成检修。给同学们带来不便，敬请谅解。——校长办公室</p>
+</div></div>
+
+<div class="mail-item" style="border:1px solid #ddd;margin-bottom:8px">
+<div class="mail-title" onclick="var d=document.getElementById('mail-detail-6');d.style.display=d.style.display==='none'?'block':'none'" style="background:#fff8f0;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:bold;color:#003377">
+  ▸ XB200312013 &nbsp; 询问商务英语2303班学生去向 &nbsp; <span style="color:#090;font-size:11px">已回复</span> &nbsp; <span style="font-weight:normal;color:#999;font-size:11px">2003-12-13</span>
+</div>
+<div id="mail-detail-6" style="display:none;padding:12px 14px;border-top:1px solid #eee">
+<p style="font-size:12px;color:#b82222;margin-bottom:8px"><b>来信原文：</b>（涉及个人隐私信息，不予公开）</p>
+<p style="font-size:12px;color:#999;margin-bottom:6px"><b>校长办公室回复（12-13）：</b></p>
+<p style="font-size:13px;color:#333;line-height:1.9;padding:8px 12px;background:#fafcfd;border-left:3px solid #003377">同学您好，您来信询问的情况已知悉。经核实，该生因个人事务已履行正常请假手续，目前不在校内。关于学生个人去向等隐私信息，学校不便在公开渠道详述。如有特殊情况需进一步了解，请与辅导员或学生工作处联系。请勿轻信和传播未经学校确认的各类消息。感谢您对学生管理工作的关心。——校长办公室</p>
+</div></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="page" id="page-contact">
+<div class="tbl-cap">联系我们</div>
+<div class="tbl-sub">江城市外国语学院各部门办公联系方式</div>
+<table class="contact-table">
+<thead><tr><th>部门</th><th>办公电话</th><th>办公地址</th><th>工作时间</th></tr></thead>
+<tbody>
+<tr><td>院办公室</td><td>025-12345678转8001</td><td>行政楼2层201室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>教务处</td><td>025-12345678转8015</td><td>行政楼3层315室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>学生工作处</td><td>025-12345678转8020</td><td>行政楼3层320室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>后勤管理处</td><td>025-12345678转8023</td><td>行政楼1层103室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>保卫处</td><td>025-12345678转8025</td><td>行政楼1层105室</td><td>24小时值班</td></tr>
+<tr><td>党委宣传部</td><td>025-12345678转8030</td><td>行政楼4层408室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>心理健康教育与咨询中心</td><td>025-12345678转8040</td><td>校医院2层</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>信息化建设与管理中心</td><td>025-12345678转8050</td><td>图书馆1层东侧</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+<tr><td>学生公寓管理中心</td><td>025-12345678转8060</td><td>9号学生公寓1层</td><td>8:00-20:00</td></tr>
+<tr><td>国际交流处</td><td>025-12345678转8070</td><td>行政楼5层508室</td><td>8:00-12:00 / 14:00-17:30</td></tr>
+</tbody></table>
+<p style="margin-top:12px;font-size:12px;color:#666">学校地址：江城市文教路188号 · 邮编：210000 · 传真：025-12345679</p>
+</section>
+
+<!-- ===== SITEMAP ===== -->
+<section class="page" id="page-sitemap">
+<div class="tbl-cap">网站地图</div>
+<div class="sitemap-tree">
+<ul>
+<li class="sm-main">■ 学校首页</li>
+<li class="sm-main">■ 通知公告
+  <ul>
+    <li class="sm-sub">· 学院通知</li>
+    <li class="sm-sub">· 学生通知</li>
+    <li class="sm-sub">· 后勤通知</li>
+    <li class="sm-sub">· 安全通知</li>
+  </ul>
+</li>
+<li class="sm-main">■ 学生管理系统
+  <ul>
+    <li class="sm-sub">· 考勤查询</li>
+    <li class="sm-sub">· 宿管中心</li>
+    <li class="sm-sub">· 心理健康</li>
+    <li class="sm-sub">· 一卡通中心</li>
+  </ul>
+</li>
+<li class="sm-main">■ 后勤安防
+  <ul>
+    <li class="sm-sub">· 楼宇监控记录</li>
+    <li class="sm-sub">· 保洁台账</li>
+    <li class="sm-sub">· 设施报修</li>
+    <li class="sm-sub">· 安保值班日志</li>
+  </ul>
+</li>
+<li class="sm-main">■ 信息中心
+  <ul>
+    <li class="sm-sub">· 校园新闻</li>
+    <li class="sm-sub">· 校历</li>
+    <li class="sm-sub">· 校园制度</li>
+  </ul>
+</li>
+<li class="sm-main">■ 校园论坛
+  <ul>
+    <li class="sm-sub">· 综合闲聊</li>
+    <li class="sm-sub">· 学业板块</li>
+    <li class="sm-sub">· 校园反馈</li>
+  </ul>
+</li>
+<li class="sm-main">■ 校长信箱</li>
+<li class="sm-main">■ 联系我们</li>
+<li class="sm-main">■ 网站地图</li>
+</ul>
+</div>
+<hr style="margin:16px 0;border:1px solid #eee">
+<div class="tbl-cap">校园建筑平面图简介（节选）</div>
+<div class="rule-doc">
+<h4>实训教学楼</h4>
+<p>实训教学楼位于校园东区，共六层。一层为大厅及值班室、收发室；二层至三层为普通教室及语音实验室；四层为教室及公共自习室；四层夹层为设备管道通道及消防应急区域，<span style="color:#b82222">非开放教学空间，学生未经批准不得进入</span>；五层至六层为专业实训室及教师办公室。大楼设有东、西两侧消防楼梯，一层大厅设有闸机门禁系统，开放时间为每日6:00—22:00。</p>
+<h4>学生公寓</h4>
+<p>7号学生公寓（男生）、9号学生公寓（女生），位于校园西区。每栋六层，设有公共卫生间、开水间、洗衣房。门禁时间为每日23:00—次日6:00。</p>
+</div>
+</section>
+
+<!-- ===== HIDDEN ===== -->
+<section class="page" id="page-hidden">
+<div class="hid-warn">内部工作平台 — 仅限授权人员查阅 — 访问记录已留存至系统日志</div>
+<div class="page-cols">
+<div class="sidebar" id="sidebar-hidden"><div class="sidebar-title">内网专区<span class="hid-badge">内部</span></div>
+<a data-sub="counselor" class="sub-on">辅导员工作台账</a>
+<a data-sub="wechat">班级工作群聊天记录</a>
+<a data-sub="memo">内部备忘录</a>
+</div>
+<div class="content-area" id="content-hidden">
+
+<!-- counselor -->
+<div class="sub-content active" id="hidden-sub-counselor">
+<div class="tbl-cap">辅导员工作台账</div><div class="tbl-sub">记录人：商务英语2303班辅导员 何敏 · 记录周期：2003年12月</div>
+<div class="intro-note">本台账为辅导员日常工作记录，仅供内部查阅，未经批准不得对外公开。</div>
+<ul class="timeline">
+<li><span class="ttime">12-11 15:30</span><span class="tcont">与日语2301班学生许文涛谈话，了解学业困难情况。该生期中考试两门课程不及格，已与任课教师沟通补课安排。</span></li>
+<li><span class="ttime">12-11 17:00</span><span class="tcont">整理12月份学生请假材料。英语2302班黄诗涵（病假）、商务英语2303班周子轩（事假）、法语2301班韩逸飞（病假）请假手续齐全。材料已归档。</span></li>
+<li><span class="ttime">12-11 22:50</span><span class="tcont">接实训楼值班室楼管陈志强电话报告：四楼自习室发现学生遗留物品，经核实物品归属为本班学生张梦琪（学号2003010308）。多次拨打该生手机均提示关机。已通知同寝室同学询问去向，均表示不知情。该生最后一次被目击为傍晚时分前往实训楼自习。</span></li>
+<li><span class="ttime">12-11 23:15</span><span class="tcont">实训楼区域启动封闭管控。向楼管确认该生未从闸机出楼。已上报学院分管副书记及保卫处值班室。同步联系学生家长（其母），告知学校正在查找该生下落。家长表示该生未与家中联系。</span></li>
+<li><span class="ttime">12-11 23:40</span><span class="tcont">接学院领导电话指示：此事由学院统一处理，暂停扩散消息。已逐一通知班级主要学生干部，要求不得在群内讨论，等待学校统一通报。</span></li>
+<li><span class="ttime">12-12 00:00</span><span class="tcont">接上级通知：补录张梦琪事假离校审批材料。统一对外答复：该生因个人事务已履行请假手续离校。已登录考勤管理系统完成后台操作。【注：请假审批表家长确认栏暂无签字，待后续补办】</span></li>
+<li><span class="ttime">12-12 01:43</span><span class="tcont">考勤管理系统后台记录修改完成。12月11日该生原始考勤状态已更新为"事假"。宿舍归寝台账同步调整。已再次联系家长，确认家长知悉学校处理方案。</span></li>
+<li><span class="ttime">12-12 08:30</span><span class="tcont">参加学院紧急工作会议（行政楼三层小会议室）。分管校领导主持。会议要求：①所有涉及该生的台账、记录、监控数据统一归档封存；②非经学校批准不得对外提供相关信息；③学生工作处牵头做好家长沟通安抚工作；④宣传部做好舆情监测引导。</span></li>
+<li><span class="ttime">12-12 10:15</span><span class="tcont">在班级通知群发布统一口径说明。开启群禁言。私聊回复个别学生家长询问，统一使用学校审定口径。</span></li>
+</ul>
+<div class="tbl-note" style="margin-top:8px">台账最后更新：2003-12-12 10:30 · 阅览权限：学院领导、学生工作处</div>
+</div>
+
+<!-- wechat -->
+<div class="sub-content" id="hidden-sub-wechat">
+<div class="tbl-cap">班级工作群聊天记录（系统导出存档）</div><div class="tbl-sub">群名称：商务英语2303班通知群 · 群成员：49人 · 导出时段：2003-12-11 22:30—12-12 10:30</div>
+<div class="chatbox"><div class="chathead">商务英语2303班通知群（49人）</div>
+<div class="msg"><span class="sender">林小雅</span>有没有人看到梦琪啊？她说下午去实训楼自习，现在还没回宿舍，东西也都没收<span class="stamp">22:41</span></div>
+<div class="msg"><span class="sender">赵文博</span>没看到，打她电话了吗<span class="stamp">22:43</span></div>
+<div class="msg"><span class="sender">林小雅</span>打了，关机。她平时手机不离手也不会随便关机<span class="stamp">22:44</span></div>
+<div class="msg"><span class="sender">吴雨桐</span>会不会去图书馆了<span class="stamp">22:46</span></div>
+<div class="msg"><span class="sender">林小雅</span>图书馆十点就关了，食堂也早关门了。她桌面上的本子和杯子都在，不像正常离开<span class="stamp">22:48</span></div>
+<div class="msg"><span class="sender">徐佳琪</span>我刚问了她妈妈，说没联系过家里<span class="stamp">22:50</span></div>
+<div class="msg"><span class="sender">周子轩</span>要不跟辅导员说一下吧<span class="stamp">22:50</span></div>
+<div class="msg"><span class="sender">孙嘉伟</span>我刚从图书馆回来路过实训楼，看到几个老师在大门那边<span class="stamp">23:05</span></div>
+<div class="msg"><span class="sender">陈思远</span>我刚才路过实训楼，看到保卫处的也在，东门那边好像有警车……发生什么了？<span class="stamp">23:25</span></div>
+<div class="msg"><span class="sender">沈雨辰</span>什么情况？？<span class="stamp">23:27</span></div>
+<div class="msg"><span class="sender">郑浩宇</span>大家先别乱猜，等消息<span class="stamp">23:30</span></div>
+<div class="sysmsg">—— 群主已开启全员禁言 ——</div>
+<div class="sysmsg" style="color:#003377;font-weight:bold">辅导员-何敏：各位同学，请不要在群内讨论未经核实的信息。张梦琪同学因个人事务已办理请假手续。请大家不要私下揣测，不信谣不传谣。如有疑问请私聊我。</div>
+<div class="sysmsg">—— 全员禁言中 ——</div></div>
+<div class="tbl-note">导出时间：2003-12-12 10:00 · 数据来源：校园即时通讯平台 · 已存档备查</div>
+</div>
+
+<!-- memo (NEW) -->
+<div class="sub-content" id="hidden-sub-memo">
+<div class="tbl-cap">内部工作备忘录</div><div class="tbl-sub">发文单位：后勤管理处 · 日期：2003-12-12 00:15 · 密级：内部</div>
+<div class="notice-doc"><div class="docbody">
+<p><b>备忘事项：实训楼东侧通道临时管控</b></p>
+<p>一、接上级指示，自即日（12月12日）零时起，暂时封锁实训教学楼东侧消防通道及四层夹层区域通道，禁止非授权人员通行。</p>
+<p>二、封闭期间，东侧通道钥匙由后勤管理处统一保管，使用须经处领导审批。西侧通道维持正常使用。</p>
+<p>三、已通知保卫处增派人员加强实训楼周边巡逻。所有出入人员需登记。12月11日及12日的监控录像由保卫处统一封存。</p>
+<p>四、设施隐患排查工作由维修科负责，完成后提交书面报告。隐患整改方案报学校审批后统一实施。</p>
+<p>五、在隐患排查及整改期间，非经学校授权，任何人员不得对外透露相关信息。统一对外口径为"正常设施检修"。</p>
+</div><div class="docft"><p>后勤管理处</p><p>2003年12月12日</p></div></div>
+</div>
+
+</div></div></section>
+
+</div><!-- /main-wrapper -->
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="ft-links">
+<a href="javascript:void(0)" onclick="switchPage('home')">学校首页</a>
+<a href="javascript:void(0)" onclick="switchPage('notice')">通知公告</a>
+<a href="javascript:void(0)" onclick="switchPage('student')">学生管理</a>
+<a href="javascript:void(0)" onclick="switchPage('security')">后勤安防</a>
+<a href="javascript:void(0)" onclick="switchPage('info')">信息中心</a>
+<a href="javascript:void(0)" onclick="switchPage('forum')">校园论坛</a>
+<a href="javascript:void(0)" onclick="switchPage('mailbox')">校长信箱</a>
+<a href="javascript:void(0)" onclick="switchPage('contact')">联系我们</a>
+<a href="javascript:void(0)" onclick="switchPage('sitemap')">网站地图</a>
+</div>
+<p>地址：江城市文教路188号 · 邮编：210000 · 电话：025-12345678 · 传真：025-12345679</p>
+<p>Copyright &copy; <span class="edit-mark">2002</span><span class="edit-new">2003</span> 江城市外国语学院 · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备030012号</a></p>
+<p style="color:#999">江城市外国语学院信息化建设与管理中心 技术支持 · 最后更新：2003-12-12</p>
+</footer>
+
+<script>
+(function(){
+var currentPage='home';
+var currentSub={notice:'college',student:'attendance',security:'monitor',info:'news',forum:'chat',hidden:'counselor'};
+var carouselTimer=null,carouselIdx=0,carouselTotal=8;
+
+var navItems=document.querySelectorAll('.nav-item>a[data-page]');
+var searchInput=document.getElementById('searchInput');
+var searchBtn=document.getElementById('searchBtn');
+var hiddenNav=document.getElementById('hiddenNav');
+var breadcrumbPage=document.getElementById('breadcrumbPage');
+
+var pageNames={home:'学校首页',notice:'通知公告',student:'学生管理系统',security:'后勤安防',info:'信息中心',forum:'校园论坛',mailbox:'校长信箱',contact:'联系我们',sitemap:'网站地图',hidden:'内网专区'};
+
+function switchPage(pageId,subId){
+  if(pageId==='hidden'&&!hiddenNav.classList.contains('show'))return;
+  currentPage=pageId;
+  // Nav active
+  navItems.forEach(function(a){
+    a.classList.remove('active');
+    if(a.getAttribute('data-page')===pageId)a.classList.add('active');
+  });
+  // Show page
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  var target=document.getElementById('page-'+pageId);
+  if(target)target.classList.add('active');
+  breadcrumbPage.textContent=pageNames[pageId]||pageId;
+  // Sub
+  if(subId!==undefined&&currentSub[pageId]!==undefined)currentSub[pageId]=subId;
+  if(currentSub[pageId])switchSubContent(pageId,currentSub[pageId]);
+  updateSidebar(pageId);
+  // Close dropdowns on mobile
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('drop-open')});
+  window.scrollTo(0,0);
+}
+
+function switchSubContent(pageId,subId){
+  var ca=document.getElementById('content-'+pageId);
+  if(!ca)return;
+  ca.querySelectorAll('.sub-content').forEach(function(s){s.style.display='none';s.classList.remove('active')});
+  var ts=document.getElementById(pageId+'-sub-'+subId);
+  if(ts){ts.style.display='block';ts.classList.add('active')}
+  currentSub[pageId]=subId;
+  updateSidebar(pageId);
+  updateDropdown(pageId,subId);
+}
+
+function updateSidebar(pageId){
+  var sb=document.getElementById('sidebar-'+pageId);
+  if(!sb)return;
+  sb.querySelectorAll('[data-sub]').forEach(function(el){
+    el.classList.toggle('sub-on',el.getAttribute('data-sub')===currentSub[pageId]);
+  });
+}
+
+function updateDropdown(pageId,subId){
+  var dd=document.getElementById('drop-'+pageId);
+  if(!dd)return;
+  dd.querySelectorAll('[data-sub]').forEach(function(el){
+    el.classList.toggle('drop-sub-on',el.getAttribute('data-sub')===subId);
+  });
+}
+
+function handleSearch(){
+  if(searchInput.value.replace(/^\s+|\s+$/g,'')==='1211student'){
+    hiddenNav.classList.add('show');
+    switchPage('hidden','counselor');
+    searchInput.value='';
+  }
+}
+
+// Carousel
+function showSlide(idx){
+  carouselIdx=idx;
+  document.getElementById('carouselTrack').style.marginLeft='-'+(idx*100)+'%';
+  document.querySelectorAll('#carouselDots span').forEach(function(d,i){d.className=(i===idx)?'on':''});
+}
+function nextSlide(){showSlide((carouselIdx+1)%carouselTotal)}
+function startCS(){stopCS();carouselTimer=setInterval(nextSlide,5000)}
+function stopCS(){if(carouselTimer){clearInterval(carouselTimer);carouselTimer=null}}
+
+// Nav clicks (top-level)
+navItems.forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var pageId=a.getAttribute('data-page');
+    if(pageId==='hidden'&&!hiddenNav.classList.contains('show'))return;
+    switchPage(pageId);
+  });
+});
+
+// Nav item hover toggle for mobile
+document.querySelectorAll('.nav-item').forEach(function(item){
+  item.addEventListener('click',function(e){
+    if(window.innerWidth<=900&&item.querySelector('.dropdown')){
+      // Toggle dropdown on mobile
+      var wasOpen=item.classList.contains('drop-open');
+      document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('drop-open')});
+      if(!wasOpen){item.classList.add('drop-open');e.stopPropagation()}
+    }
+  });
+});
+
+// Dropdown sub-links
+document.querySelectorAll('.dropdown a[data-sub]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    var pageId=a.getAttribute('data-page');
+    var subId=a.getAttribute('data-sub');
+    switchPage(pageId,subId);
+  });
+});
+
+// Sidebar sub-links
+document.querySelectorAll('.sidebar [data-sub]').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.preventDefault();
+    var subId=el.getAttribute('data-sub');
+    var sb=el.closest('.sidebar');
+    var pageId=sb.id.replace('sidebar-','');
+    currentSub[pageId]=subId;
+    switchSubContent(pageId,subId);
+  });
+});
+
+// Search
+searchBtn.addEventListener('click',handleSearch);
+searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();handleSearch()}});
+
+// Carousel events
+document.querySelectorAll('#carouselDots span').forEach(function(dot){
+  dot.addEventListener('click',function(){showSlide(parseInt(dot.getAttribute('data-idx'),10));startCS()});
+});
+document.querySelectorAll('.carousel-slide').forEach(function(slide){
+  slide.addEventListener('click',function(){
+    switchPage(slide.getAttribute('data-url'),slide.getAttribute('data-sub'));
+  });
+});
+var cw=document.getElementById('carousel');
+if(cw){cw.addEventListener('mouseenter',stopCS);cw.addEventListener('mouseleave',startCS)}
+
+// Close dropdowns on outside click
+document.addEventListener('click',function(){
+  document.querySelectorAll('.nav-item.drop-open').forEach(function(n){n.classList.remove('drop-open')});
+});
+
+startCS();showSlide(0);
+window.switchPage=switchPage;
+
+/* Forum thread expand + reply */
+/* 新闻文章数据 */
+var newsData={
+1:{t:'我校学子在2003年全国大学生英语竞赛中荣获佳绩',m:'来源：外国语学院 · 发布时间：2003-12-10 · 浏览次数：1,284',b:'<p>近日，2003年全国大学生英语竞赛（NECCS）决赛成绩正式公布。我校参赛学生表现优异，共有23名同学在省级决赛中获奖，其中特等奖2人、一等奖5人、二等奖7人、三等奖9人。获奖人数及获奖层次均创我校参加该项赛事以来的最好成绩。</p><p>全国大学生英语竞赛是经教育部批准、由高等学校大学外语教学指导委员会和高等学校大学外语教学研究会联合主办的全国性大学生英语综合能力竞赛。本届竞赛共有来自全国800余所高校的超过80万名学生参加初赛。</p><p>外国语学院院长表示，此次获奖充分体现了我校英语教学改革的成效。近年来，学院持续推进"以赛促学、以赛促教"的教学模式创新，有效提升了学生的英语综合应用能力。</p>'},
+2:{t:'第二十届校园文化节圆满落幕',m:'来源：校团委 · 发布时间：2003-12-09 · 浏览次数：2,056',b:'<p>12月8日晚，为期两周的第二十届校园文化节在学校大礼堂圆满落幕。本届文化节以"多元文化·青春绽放"为主题，涵盖外语演讲比赛、外语配音大赛、国际文化展、模拟联合国大会、外文歌曲大赛等十余项品牌活动，累计参与学生超过2,000人次。</p><p>闭幕式上，校领导为获奖集体和个人颁发了荣誉证书。商务外语学院、英语学院、东方语言学院分获团体总分前三名。本届文化节增设的"国际文化展"环节吸引了多国留学生参与，受到师生一致好评。</p>'},
+3:{t:'校领导带队检查期末校园安全与后勤保障工作',m:'来源：保卫处 · 发布时间：2003-12-11 · 浏览次数：856',b:'<p>12月11日上午，校党委常委、副校长郭建华带领保卫处、后勤管理处、学生工作处等相关部门负责人，对全校重点区域开展了期末校园安全专项检查。检查组先后走访了学生公寓、食堂、教学楼、实验实训中心、图书馆等场所，重点检查了消防设施运行、用电安全管理、食品卫生安全及校园安全监控系统运行等情况。</p><p>在实训教学楼区域，检查组对大楼消防设施、电梯运行、监控设备等进行了逐项检查。郭建华要求后勤管理处和保卫处加强协作，对楼内各项设施设备进行一次全面排查，及时消除安全隐患，确保师生人身安全和校园稳定。相关部门负责人表示将立即落实整改要求。</p>'},
+4:{t:'关于实训教学楼部分区域封闭改造的情况说明',m:'来源：后勤管理处 · 发布时间：2003-12-12 · 浏览次数：3,421',b:'<p>近日，学校在对实训教学楼进行例行安全检查过程中，发现四层夹层区域存在部分设施老化、台阶磨损等安全隐患。为确保师生人身安全，经学校研究决定，自2003年12月11日23时起，对实训教学楼四层、四层夹层及以上区域实施临时封闭管理，组织开展全面设施检修和维护工作。</p><p>封闭期间，四层所有教室、自习室、语音室暂停使用，相关教学任务由教务处统一协调调整至第二教学楼。后勤管理处已组织专业施工队伍进场作业，力争尽快完成检修工作。学校始终将师生安全放在首位，此次封闭检修是正常的安全管理工作安排。请广大师生予以理解配合。</p>'},
+5:{t:'我校召开学生安全教育专题工作会议',m:'来源：学生工作处 · 发布时间：2003-12-12 · 浏览次数：632',b:'<p>12月12日上午，我校在行政楼第一会议室召开学生安全教育专题工作会议。校党委副书记、副校长出席会议，学生工作处、保卫处、后勤管理处负责人以及各二级学院分管学生工作的副书记、全体辅导员参加了会议。</p><p>会议传达了上级教育主管部门关于加强岁末年初校园安全工作的文件精神，对近期学生安全管理重点工作进行了安排部署。会议强调，要严格落实学生请销假制度和查寝制度，做到底数清、情况明。会议要求全体辅导员在本周内完成一次全覆盖的安全教育主题班会。</p>'},
+6:{t:'学校积极配合警方全力搜寻失联学生 已持续一周',m:'来源：院办公室 · 发布时间：2003-12-17 · 浏览次数：8,921',b:'<p>自12月11日晚我校一名学生失联以来，学校高度重视，第一时间成立专项工作组，积极配合公安部门开展搜寻工作。截至12月17日，搜寻工作已持续一周。</p><p>搜寻期间，学校协调公安、消防等部门累计出动搜寻人员200余人次，对校园及周边区域进行了拉网式排查。校内监控录像已全部移交警方进行分析。学校同时安排专人与学生家属保持每日沟通，通报搜寻进展。</p><p>学校始终将学生生命安全放在第一位，将继续全力配合警方开展后续搜寻及调查工作，不放弃任何线索和希望。全校师生如有相关线索，请及时与学校保卫处或公安机关联系。</p>'},
+7:{t:'关于搜寻工作的阶段性情况通报',m:'来源：院办公室 · 发布时间：2003-12-15 · 浏览次数：6,347',b:'<p>现将12月11日学生失联事件搜寻工作的阶段性情况通报如下：</p><p>一、公安部门已对实训教学楼及周边区域进行了全面勘查。校内各区域监控录像已提取并交由警方进行技术分析。</p><p>二、经查阅校园门禁系统记录，该生校园卡于12月11日晚间在校门闸机有出校记录。该记录已提交警方核实。</p><p>三、学校已对该生所在班级同学、室友及相关教职员工进行了逐一走访，相关情况已汇总移交警方。</p><p>目前搜寻工作仍在进行中。学校将继续做好家属安抚和配合搜寻工作。请广大师生保持理性，不信谣不传谣。</p>'},
+8:{t:'关于开展2003年度教职工年度考核工作的通知',m:'来源：人事处 · 发布时间：2003-12-08 · 浏览次数：1,102',b:'<p>各二级单位：根据学校年度工作安排，2003年度教职工年度考核工作自12月8日起正式启动。本次考核对象为全校在职在岗的全体教职工（含人事代理人员），考核时段为2003年1月1日至12月31日。考核内容包括德、能、勤、绩四个方面，重点考核工作实绩和履职尽责情况。考核工作分为个人总结、民主测评、单位评议、学校审定四个阶段进行。</p>'},
+9:{t:'我校教师在外研社"教学之星"大赛中获佳绩',m:'来源：外国语学院 · 发布时间：2003-12-06 · 浏览次数：745',b:'<p>近日，2003年外研社"教学之星"大赛全国总决赛在北京落下帷幕。我校外国语学院张雅婷副教授团队凭借精心设计的课堂教学方案，从全国120余所高校的参赛队伍中脱颖而出，荣获全国总决赛二等奖。这是我校连续第三年在该项赛事中斩获国家级奖项。</p>'},
+10:{t:'外国语学院举办"外语教育与信息技术"学术研讨会',m:'来源：外国语学院 · 发布时间：2003-12-06 · 浏览次数：623',b:'<p>12月5日，由外国语学院主办的"外语教育与信息技术融合发展"专题学术研讨会在学校学术报告厅举行。来自南京大学、复旦大学、上海外国语大学等高校的5位专家学者受邀作主题报告，围绕多媒体外语教学、网络辅助语言学习、计算机辅助翻译等前沿议题展开深入研讨。本次研讨会吸引了校内外100余名师生参会。</p>'},
+11:{t:'关于2003-2004学年第二学期公共选修课选课的通知',m:'来源：教务处 · 发布时间：2003-12-05 · 浏览次数：2,310',b:'<p>各二级学院、各班级：2003-2004学年第二学期公共选修课网上选课工作即将开始。本学期共开设公共选修课48门，涵盖人文社科、自然科学、艺术体育等模块。选课系统将于12月15日上午9:00至12月20日下午17:00开放。根据培养方案要求，本科学生在校期间须修满公共选修课不少于10学分。</p>'},
+12:{t:'我校与日本京都外国语大学签署合作交流协议',m:'来源：国际交流处 · 发布时间：2003-12-04 · 浏览次数：987',b:'<p>12月3日，我校与日本京都外国语大学合作交流协议签约仪式在行政楼会议室举行。校长李明华与京都外国语大学校长山田一郎分别代表两校签署了合作协议。根据协议内容，双方将在师生交换、学术研究、课程共建等方面开展深入合作。自2004年秋季学期起，双方将互派交换生，首批名额为每校每学期5人。</p>'}
+};
+window.showNews=function(id){
+  var d=newsData[id];
+  if(!d)return;
+  document.getElementById('newsTitle').textContent=d.t;
+  document.getElementById('newsMeta').textContent=d.m;
+  document.getElementById('newsBody').innerHTML=d.b;
+  document.getElementById('newsListView').style.display='none';
+  document.getElementById('newsDetailView').style.display='block';
+  window.scrollTo(0,0);
+};
+window.backToNewsList=function(){
+  document.getElementById('newsListView').style.display='block';
+  document.getElementById('newsDetailView').style.display='none';
+  window.scrollTo(0,0);
+};
+
+window.showForumThread=function(section,threadId){
+
+/* 一卡通查询 */
+window.queryCard=function(){
+  var sid=document.getElementById('cardSid').value.replace(/^\s+|\s+$/g,'');
+  var name=document.getElementById('cardName').value.replace(/^\s+|\s+$/g,'');
+  var msg=document.getElementById('cardMsg');
+  var result=document.getElementById('cardResult');
+  if(!sid||!name){msg.textContent='请输入学号和姓名';result.style.display='none';return}
+  if(sid==='2003010308'&&name==='张梦琪'){
+    msg.textContent='';
+    result.style.display='block';
+    result.scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+    msg.textContent='未查询到匹配的一卡通记录，请检查学号和姓名是否正确';
+    result.style.display='none';
+  }
+};
+  var sectionMap={chat:'forum-sub-chat',study:'forum-sub-study',feedback:'forum-sub-feedback'};
+  var secId=sectionMap[section];
+  if(!secId)return;
+  var sec=document.getElementById(secId);
+  if(!sec)return;
+  // Hide all threads in this section
+  var threads=sec.querySelectorAll('.tieba-thread');
+  // Close any already-open thread
+  for(var i=0;i<threads.length;i++){
+    if(threads[i].id!==threadId)threads[i].style.display='none';
+    // Remove existing reply boxes from other threads
+    var oldBox=threads[i].querySelector('.reply-box');
+    if(oldBox)oldBox.parentNode.removeChild(oldBox);
+  }
+  // Toggle clicked thread
+  var target=document.getElementById(threadId);
+  if(!target)return;
+  if(target.style.display==='block'){
+    target.style.display='none';
+    var rb=target.querySelector('.reply-box');
+    if(rb)rb.parentNode.removeChild(rb);
+  }else{
+    target.style.display='block';
+    // Add reply box if not present
+    if(!target.querySelector('.reply-box')){
+      var box=document.createElement('div');
+      box.className='reply-box';
+      box.innerHTML='<div style="padding:10px 14px;border-top:2px solid #003377;background:#fafcfd;margin-top:0">'+
+        '<textarea rows="2" style="width:100%;font-family:inherit;font-size:12px;border:1px solid #ccc;padding:6px;resize:vertical" placeholder="输入回复内容..."></textarea>'+
+        '<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center">'+
+        '<span style="font-size:11px;color:#999">请文明发言，回复需经管理员审核后显示</span>'+
+        '<input type="button" value="发表回复" style="font-family:inherit;font-size:12px;background:#003377;color:#fff;border:none;padding:4px 16px;cursor:pointer" onclick="var ta=this.parentElement.parentElement.querySelector(\'textarea\');if(ta.value.trim()){alert(\'回复已提交，请等待管理员审核通过后显示。\');ta.value=\'\'}else{alert(\'请输入回复内容\')}">'+
+        '</div></div>';
+      target.appendChild(box);
+    }
+    target.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+};
+})();
+</script>
+</body>
+</html>
